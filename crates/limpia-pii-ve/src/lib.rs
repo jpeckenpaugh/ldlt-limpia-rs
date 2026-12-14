@@ -235,8 +235,7 @@ fn parse_ci_number(chars: &[char], start: usize) -> Option<(usize, usize)> {
         }
         let mut total = run;
         let mut pos = start + run;
-        while chars.get(pos) == Some(&'.')
-            && chars.get(pos + 1).is_some_and(|c| is_ascii_digit(*c))
+        while chars.get(pos) == Some(&'.') && chars.get(pos + 1).is_some_and(|c| is_ascii_digit(*c))
         {
             let group_end = parse_fixed_digits(chars, pos + 1, 3)?;
             if chars.get(group_end).is_some_and(|c| is_ascii_digit(*c)) {
@@ -319,9 +318,7 @@ impl PiiRule for VenezuelaCiRule {
                     if let Some((end, _)) = parse_ci_number(&chars, num_start) {
                         let labelled = has_ci_label_before(&chars, i);
                         let overlaps_valid_rif = rif_valid_end(&chars, i).is_some();
-                        if ci_boundary_after(&chars, end)
-                            && (!overlaps_valid_rif || labelled)
-                        {
+                        if ci_boundary_after(&chars, end) && (!overlaps_valid_rif || labelled) {
                             out.push(PiiMatch {
                                 start: offsets[i],
                                 end: offsets[end],
@@ -801,10 +798,7 @@ mod tests {
         ] {
             assert_eq!(ci_scrub(blocked), blocked, "blocked={blocked}");
         }
-        assert_eq!(
-            ci_scrub("folio 12.345.678 fin"),
-            "folio 12.345.678 fin"
-        );
+        assert_eq!(ci_scrub("folio 12.345.678 fin"), "folio 12.345.678 fin");
     }
 
     #[test]
@@ -872,9 +866,9 @@ mod tests {
     #[test]
     fn phone_negatives() {
         for phone in [
-            "+58 212 123 456",    // 9 digits
-            "+58 212 123 45678",  // 11 digits
-            "+58 112 123 4567",   // first digit must be 2 or 4
+            "+58 212 123 456",   // 9 digits
+            "+58 212 123 45678", // 11 digits
+            "+58 112 123 4567",  // first digit must be 2 or 4
             "+58 312 123 4567",
             "+58 512 123 4567",
             "+58 612 123 4567",
@@ -885,7 +879,7 @@ mod tests {
             "+57 212 123 4567",   // other country code
             "+54 11 1234 5678",
             "+1 415 555 0100",
-            "212 123 4567",       // no country code
+            "212 123 4567", // no country code
             "+58 212 123 4567x",
         ] {
             let text = format!("Número: {phone}.");

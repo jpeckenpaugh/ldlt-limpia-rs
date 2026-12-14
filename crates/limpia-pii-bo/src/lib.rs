@@ -481,7 +481,9 @@ mod tests {
     }
 
     fn ci_scrub(text: &str) -> String {
-        Scrubber::new(vec![Box::new(BoliviaCiRule)]).scrub(text).text
+        Scrubber::new(vec![Box::new(BoliviaCiRule)])
+            .scrub(text)
+            .text
     }
 
     fn nit_scrub(text: &str) -> String {
@@ -515,10 +517,7 @@ mod tests {
             ("Cedula 12.345.678", "Cedula <CI>"),
             ("CÉDULA: 12.345.678", "CÉDULA: <CI>"),
             ("cédula: 12345678", "cédula: <CI>"),
-            (
-                "Cédula de Identidad 12.345.678",
-                "Cédula de Identidad <CI>",
-            ),
+            ("Cédula de Identidad 12.345.678", "Cédula de Identidad <CI>"),
             (
                 "Cedula de Identidad N° 1.234.567",
                 "Cedula de Identidad N° <CI>",
@@ -561,8 +560,8 @@ mod tests {
             "12.345.678",
             "1.234.567",
             "El número 12.345.678 no es cédula.",
-            "NIT 12345678", // wrong label
-            "DNI 12345678", // wrong label
+            "NIT 12345678",      // wrong label
+            "DNI 12345678",      // wrong label
             "CI 123456",         // too short
             "CI 123456789",      // too long
             "CI 12.345.67",      // malformed dotted
@@ -607,7 +606,10 @@ mod tests {
             ("NIT 1234567890.", "NIT <NIT>."),
             ("NIT 12345678. Luego", "NIT <NIT>. Luego"),
             ("NIT 12345678, gracias", "NIT <NIT>, gracias"),
-            ("El NIT 1234567890 está vigente.", "El NIT <NIT> está vigente."),
+            (
+                "El NIT 1234567890 está vigente.",
+                "El NIT <NIT> está vigente.",
+            ),
         ] {
             assert_eq!(nit_scrub(text), expected, "text={text}");
         }
@@ -627,25 +629,22 @@ mod tests {
             "1234567",
             "1234567890",
             "CI 12345678",
-            "NIT 123456",        // too short
-            "NIT 12345678901",   // too long
-            "NIT 12345678x",     // trailing word char
-            "NIT 12345678.9",    // decimal continuation
-            "NIT 12345678-9",    // hyphen continuation (out of scope)
-            "xNIT 12345678",     // label boundary inside word
-            "NITx 12345678",     // label followed by word char
-            "NIT12345678x",      // trailing word char
-            "NIT 1234.5678",     // grouped form out of scope
-            "NIT 123-456-7890",  // grouped form out of scope
-            "NIT 12.345.678",    // dotted form out of scope
-            "12.345.678",        // unlabelled dotted
+            "NIT 123456",       // too short
+            "NIT 12345678901",  // too long
+            "NIT 12345678x",    // trailing word char
+            "NIT 12345678.9",   // decimal continuation
+            "NIT 12345678-9",   // hyphen continuation (out of scope)
+            "xNIT 12345678",    // label boundary inside word
+            "NITx 12345678",    // label followed by word char
+            "NIT12345678x",     // trailing word char
+            "NIT 1234.5678",    // grouped form out of scope
+            "NIT 123-456-7890", // grouped form out of scope
+            "NIT 12.345.678",   // dotted form out of scope
+            "12.345.678",       // unlabelled dotted
         ] {
             assert_eq!(nit_scrub(bad), bad, "text={bad}");
         }
-        assert_eq!(
-            nit_scrub("folio 1234567890 fin"),
-            "folio 1234567890 fin"
-        );
+        assert_eq!(nit_scrub("folio 1234567890 fin"), "folio 1234567890 fin");
     }
 
     #[test]
@@ -692,23 +691,23 @@ mod tests {
     #[test]
     fn phone_negatives() {
         for phone in [
-            "+591 5 123 4567",    // 5 rejected
-            "+591 8 123 4567",    // 8 rejected
-            "+591 9 123 4567",    // 9 rejected
-            "+591 0 123 4567",    // 0 rejected
-            "+591 1 123 4567",    // 1 rejected
-            "+591 7 123 456",     // 7 national digits
-            "+591 7 123 45678",   // 9 national digits
-            "+591 7 123 4567 8",  // trailing digit after separator
-            "+591 7 123 4567-8",  // trailing digit after dash
-            "+591 7 123 4567.8",  // decimal continuation
-            "+591 7 123 4567x",   // attached word char
-            "+591 7 1234\n567",   // newline join
-            "+591\n7 123 4567",   // newline after prefix
-            "+590 7 123 4567",    // other country code
-            "+52 7 123 4567",     // other country code
-            "+56 9 8765 4321",    // other country code
-            "7 123 4567",         // no country code
+            "+591 5 123 4567",   // 5 rejected
+            "+591 8 123 4567",   // 8 rejected
+            "+591 9 123 4567",   // 9 rejected
+            "+591 0 123 4567",   // 0 rejected
+            "+591 1 123 4567",   // 1 rejected
+            "+591 7 123 456",    // 7 national digits
+            "+591 7 123 45678",  // 9 national digits
+            "+591 7 123 4567 8", // trailing digit after separator
+            "+591 7 123 4567-8", // trailing digit after dash
+            "+591 7 123 4567.8", // decimal continuation
+            "+591 7 123 4567x",  // attached word char
+            "+591 7 1234\n567",  // newline join
+            "+591\n7 123 4567",  // newline after prefix
+            "+590 7 123 4567",   // other country code
+            "+52 7 123 4567",    // other country code
+            "+56 9 8765 4321",   // other country code
+            "7 123 4567",        // no country code
         ] {
             let text = format!("Número: {}.", phone);
             assert_eq!(phone_scrub(&text), text, "phone={phone}");
@@ -761,7 +760,13 @@ mod tests {
         let effective: Vec<&str> = scrubber.rules().iter().map(|r| r.name()).collect();
         assert_eq!(
             effective,
-            vec!["email", "bolivia_ci", "bolivia_nit", "bolivia_phone", "ipv4"]
+            vec![
+                "email",
+                "bolivia_ci",
+                "bolivia_nit",
+                "bolivia_phone",
+                "ipv4"
+            ]
         );
     }
 
@@ -792,10 +797,7 @@ mod tests {
     #[test]
     fn multibyte_prefix_offsets() {
         let r = scrub("ñandú: CI 12.345.678, NIT 1234567890, tel (+591) 7 123 4567.");
-        assert_eq!(
-            r.text,
-            "ñandú: CI <CI>, NIT <NIT>, tel <PHONE>."
-        );
+        assert_eq!(r.text, "ñandú: CI <CI>, NIT <NIT>, tel <PHONE>.");
         assert_eq!(r.count(CI_TAG), 1);
         assert_eq!(r.count(NIT_TAG), 1);
         assert_eq!(r.count(PHONE_TAG), 1);

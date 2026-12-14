@@ -634,7 +634,9 @@ mod tests {
     }
 
     fn ci_scrub(text: &str) -> String {
-        Scrubber::new(vec![Box::new(UruguayCiRule)]).scrub(text).text
+        Scrubber::new(vec![Box::new(UruguayCiRule)])
+            .scrub(text)
+            .text
     }
 
     fn rut_scrub(text: &str) -> String {
@@ -709,12 +711,15 @@ mod tests {
                 "Cédula de Identidad 9.999.999-9",
                 "Cédula de Identidad <CI>",
             ),
+            ("Cedula de Identidad: 99999999", "Cedula de Identidad: <CI>"),
             (
-                "Cedula de Identidad: 99999999",
-                "Cedula de Identidad: <CI>",
+                "CÉDULA DE IDENTIDAD N° 1.234.567-2",
+                "CÉDULA DE IDENTIDAD N° <CI>",
             ),
-            ("CÉDULA DE IDENTIDAD N° 1.234.567-2", "CÉDULA DE IDENTIDAD N° <CI>"),
-            ("CEDULA DE IDENTIDAD Nº 1.234.567-2", "CEDULA DE IDENTIDAD Nº <CI>"),
+            (
+                "CEDULA DE IDENTIDAD Nº 1.234.567-2",
+                "CEDULA DE IDENTIDAD Nº <CI>",
+            ),
             ("Cédula # 1.234.567-2", "Cédula # <CI>"),
             ("CI#12345672", "CI#<CI>"),
             ("C.I.: 1.234.567-2", "C.I.: <CI>"),
@@ -809,12 +814,12 @@ mod tests {
             "211003420017",
             "21-140634-001-1",
             "211406340011",
-            "21-100342-0017",   // 2-6-4 visual grouping
-            "21.100342.001.7",  // dotted 2-6-3-1
-            "21.100342.0017",   // dotted 2-6-4
+            "21-100342-0017",  // 2-6-4 visual grouping
+            "21.100342.001.7", // dotted 2-6-3-1
+            "21.100342.0017",  // dotted 2-6-4
             "21-123456-0019",
-            "220000010011",     // prefix 22 accepted
-            "010000010011",     // prefix 01 accepted
+            "220000010011", // prefix 22 accepted
+            "010000010011", // prefix 01 accepted
             "211111110015",
             "  21-100342-001-7  ",
         ] {
@@ -942,20 +947,20 @@ mod tests {
     #[test]
     fn phone_negatives() {
         for phone in [
-            "+598 0 123 4567",    // first national digit 0
-            "+598 1 123 4567",    // first national digit 1
-            "+598 9 123 456",     // 7 national digits
-            "+598 9 123 45678",   // 9 national digits
-            "+598 99 123 456 7",  // trailing digit after space
-            "+598 99 123 456-7",  // trailing digit after dash
-            "+598 99 123 456.7",  // decimal continuation
-            "+598 99 123\n456",   // newline join inside number
-            "+598\n99 123 456",   // newline after country code
-            "+598 99 123 456x",   // word attached to final digit
-            "+597 99 123 456",    // other country code
-            "+5981 99 123 456",   // extra country-code digit before national
-            "99 123 456",         // no country code
-            "2 123 4567",         // no country code
+            "+598 0 123 4567",   // first national digit 0
+            "+598 1 123 4567",   // first national digit 1
+            "+598 9 123 456",    // 7 national digits
+            "+598 9 123 45678",  // 9 national digits
+            "+598 99 123 456 7", // trailing digit after space
+            "+598 99 123 456-7", // trailing digit after dash
+            "+598 99 123 456.7", // decimal continuation
+            "+598 99 123\n456",  // newline join inside number
+            "+598\n99 123 456",  // newline after country code
+            "+598 99 123 456x",  // word attached to final digit
+            "+597 99 123 456",   // other country code
+            "+5981 99 123 456",  // extra country-code digit before national
+            "99 123 456",        // no country code
+            "2 123 4567",        // no country code
             "+1 415 555 0100",
         ] {
             let text = format!("Número: {}.", phone);
@@ -979,10 +984,7 @@ mod tests {
     fn rules_pack_metadata_and_zero_counters() {
         let pack = rules();
         let names: Vec<&str> = pack.iter().map(|r| r.name()).collect();
-        assert_eq!(
-            names,
-            vec!["uruguay_ci", "uruguay_rut", "uruguay_phone"]
-        );
+        assert_eq!(names, vec!["uruguay_ci", "uruguay_rut", "uruguay_phone"]);
         assert_eq!(pack[0].phase(), RulePhase::NationalId);
         assert_eq!(pack[1].phase(), RulePhase::NationalId);
         assert_eq!(pack[2].phase(), RulePhase::Phone);
@@ -1037,7 +1039,13 @@ mod tests {
         let effective: Vec<&str> = scrubber.rules().iter().map(|r| r.name()).collect();
         assert_eq!(
             effective,
-            vec!["email", "uruguay_ci", "uruguay_rut", "uruguay_phone", "ipv4"]
+            vec![
+                "email",
+                "uruguay_ci",
+                "uruguay_rut",
+                "uruguay_phone",
+                "ipv4"
+            ]
         );
 
         // Digits inside an earlier-phase replacement are invisible to later
