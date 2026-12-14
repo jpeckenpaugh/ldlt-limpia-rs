@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-ve"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+description = "Venezuelan PII rules (cédula de identidad, RIF and phone numbers) for limpia"
+keywords = ["pii", "venezuela", "rif", "cedula", "phone"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

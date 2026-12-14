@@ -24,6 +24,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "limpia-pii-bo"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
 name = "limpia-pii-br"
 version = "0.1.0"
 dependencies = [
@@ -49,7 +56,35 @@ name = "limpia-pii-core"
 version = "0.1.0"
 
 [[package]]
+name = "limpia-pii-ec"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
 name = "limpia-pii-pe"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-py"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-uy"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-ve"
 version = "0.1.0"
 dependencies = [
  "limpia-pii-core",

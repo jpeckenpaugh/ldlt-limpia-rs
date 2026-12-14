@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-py"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Paraguayan PII detection rules (CI, RUC, phone) for the limpia PII engine"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "paraguay", "scrubber", "privacy", "text"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }
