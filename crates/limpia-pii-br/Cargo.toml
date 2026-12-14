@@ -1,0 +1,8 @@
+[package]
+name = "limpia-pii-br"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+limpia-pii-core = { path = "../limpia-pii-core" }

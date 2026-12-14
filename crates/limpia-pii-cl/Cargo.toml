@@ -1,0 +1,9 @@
+[package]
+name = "limpia-pii-cl"
+version = "0.1.0"
+edition = "2021"
+description = "Chilean PII rules (RUT and phone numbers) for limpia"
+license = "MIT"
+
+[dependencies]
+limpia-pii-core = { path = "../limpia-pii-core" }

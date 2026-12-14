@@ -1,0 +1,9 @@
+[package]
+name = "limpia-pii-co"
+version = "0.1.0"
+edition = "2021"
+description = "Colombian PII rules (NIT, cédula, and phone numbers) for limpia"
+license = "MIT"
+
+[dependencies]
+limpia-pii-core = { path = "../limpia-pii-core" }

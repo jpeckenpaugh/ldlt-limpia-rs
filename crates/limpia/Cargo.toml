@@ -1,0 +1,16 @@
+[package]
+name = "limpia"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of limpia: Spanish and Latin American pretraining data curation"
+license = "MIT"
+
+[dependencies]
+ldlt-numrust = { path = "../../../ldlt-numrust" }
+pacn = { path = "../../../ldlt-pacn" }
+limpia-pii-core = { path = "../limpia-pii-core" }
+limpia-pii-cl = { path = "../limpia-pii-cl" }
+limpia-pii-br = { path = "../limpia-pii-br" }
+limpia-pii-ar = { path = "../limpia-pii-ar" }
+limpia-pii-pe = { path = "../limpia-pii-pe" }
+limpia-pii-co = { path = "../limpia-pii-co" }
