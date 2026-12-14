@@ -10,11 +10,11 @@ keywords = ["llm", "pretraining-data", "data-curation", "deduplication", "spanis
 categories = ["command-line-utilities", "text-processing"]
 
 [dependencies]
-ldlt-numrust = { path = "../../../ldlt-numrust" }
-pacn = { path = "../../../ldlt-pacn" }
-limpia-pii-core = { path = "../limpia-pii-core" }
-limpia-pii-cl = { path = "../limpia-pii-cl" }
-limpia-pii-br = { path = "../limpia-pii-br" }
-limpia-pii-ar = { path = "../limpia-pii-ar" }
-limpia-pii-pe = { path = "../limpia-pii-pe" }
-limpia-pii-co = { path = "../limpia-pii-co" }
+ldlt-numrust = "0.1.0"
+pacn = "0.1.0"
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }
+limpia-pii-cl = { version = "0.1.0", path = "../limpia-pii-cl" }
+limpia-pii-br = { version = "0.1.0", path = "../limpia-pii-br" }
+limpia-pii-ar = { version = "0.1.0", path = "../limpia-pii-ar" }
+limpia-pii-pe = { version = "0.1.0", path = "../limpia-pii-pe" }
+limpia-pii-co = { version = "0.1.0", path = "../limpia-pii-co" }

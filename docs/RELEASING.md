@@ -1,107 +1,110 @@
 # Releasing and packaging
 
-This document covers what must be done before `ldlt-limpia-rs` is pushed to a
-public GitHub remote, packaged as crates, or published to docs.rs. Nothing here
-is required to build and test locally, where sibling checkouts under `~/git/`
-are available.
+This document covers crates.io publication, packaging, and the pre-release
+checklist for `ldlt-limpia-rs`.
 
-## 1. Resolve local path dependencies
+## Dependency status
 
-`crates/limpia/Cargo.toml` currently has:
+External dependencies are resolved and published on crates.io:
 
 ```toml
-ldlt-numrust = { path = "../../../ldlt-numrust" }
-pacn = { path = "../../../ldlt-pacn" }
+ldlt-numrust = "0.1.0"
+pacn = "0.1.0"
 ```
 
-These resolve in the current local layout and keep the dependency graph free of
-third-party crates, but they will not work for a fresh clone from GitHub.
-Choose one before the first public push:
+- `ldlt-numrust` — <https://github.com/jpeckenpaugh/ldlt-numrust> /
+  <https://crates.io/crates/ldlt-numrust> (published 0.1.0)
+- `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
+  <https://crates.io/crates/pacn> (published 0.1.0)
 
-1. **Versioned crates** — publish `ldlt-numrust` (if not already available) and
-   depend on `pacn` / `ldlt-numrust` by version from crates.io.
-2. **Pinned git dependencies** — reference each project's repository with a
-   fixed `rev = "<commit>"`. Reproducible, but builds need network access.
-3. **Vendor** — copy the required `ldlt-numrust` and `pacn` sources into the
-   repository (`vendor/` or workspace crates). Best if the port should remain
-   fully self-contained and offline-buildable.
+The `limpia-pii-*` workspace crates are still unpublished and declared with
+both `path` (for local workspace builds) and `version = "0.1.0"` (for
+packaging). They must be published in dependency order before `limpia` itself
+can be packaged or published:
 
-Recommendation: option 1 if both crates are published/versioned; otherwise
-vendoring (option 3) keeps the zero-third-party-dependency and offline-build
-story intact.
+1. `limpia-pii-core`
+2. `limpia-pii-cl`, `limpia-pii-br`, `limpia-pii-ar`, `limpia-pii-pe`,
+   `limpia-pii-co`
+3. `limpia`
 
-## 2. Cargo metadata and packaging
+All crate names (`limpia`, `limpia-pii-*`) are currently unregistered on
+crates.io.
 
-- Package metadata (`repository`, `homepage`, `keywords`, `categories`,
-  descriptions) is present in crate manifests; adjust if the GitHub owner or
-  repository URL differs from `jpeckenpaugh/ldlt-limpia-rs`.
-- Once path dependencies are resolved, dry-run packaging in dependency order:
+## Dry-run status
 
-  ```sh
-  cargo package -p limpia-pii-core --allow-dirty
-  cargo package -p limpia-pii-cl --allow-dirty
-  cargo package -p limpia-pii-br --allow-dirty
-  cargo package -p limpia-pii-ar --allow-dirty
-  cargo package -p limpia-pii-pe --allow-dirty
-  cargo package -p limpia-pii-co --allow-dirty
-  cargo package -p limpia --allow-dirty
-  ```
+- `cargo publish -p limpia-pii-core --dry-run` ✅ packages, verifies, and
+  uploads to the dry-run stage successfully.
+- `cargo publish -p <country pack> --dry-run` and
+  `cargo publish -p limpia --dry-run` ❌ currently fail with
+  `no matching package named limpia-pii-core/limpia-pii-ar found` because Cargo
+  resolves published dependencies against the crates.io index; Cargo has no
+  way to dry-run a dependent crate against an unpublished local sibling.
+- To dry-run the dependent crates, first actually publish
+  `limpia-pii-core`, then publish the country packs (or publish them in order
+  with checked dry runs where possible), then run `cargo publish -p limpia
+  --dry-run`.
 
-  (`limpia` also depends on the two local crates, so publish/version those first
-  or vendor as chosen above.)
-- Check API docs build cleanly:
+Sample package-only check (after manifests have versions):
+
+```sh
+cargo package -p limpia-pii-core --allow-dirty
+```
+
+## Cargo metadata and packaging
+
+- All crate manifests include `description`, `license = "MIT"`, `repository`,
+  `homepage`, `keywords`, and `categories`.
+- Build API docs locally with:
 
   ```sh
   cargo doc --workspace --no-deps
   ```
 
-  docs.rs will build Rustdoc automatically once crates are published; no custom
-  documentation site is required. Markdown guides live in `docs/`.
-- `cargo install --path crates/limpia` / `cargo install ldlt-limpia-rs` (once
-  publishable) is the intended install path for the CLI binary named `limpia`.
+  docs.rs will build Rustdoc automatically once crates are published; markdown
+  guides live in `docs/`.
+- After publishing the workspace crates, users can install the CLI with
+  `cargo install limpia`.
 
-## 3. Documentation layout
+## Documentation layout
 
-- `README.md` is the landing page (project overview, quick start, benchmarks/
-  evals summary, documentation links, layout, license/attribution).
-- `docs/EVALS.md` — correctness/parity evidence and full test results.
+- `README.md` — landing page (overview, quick start, benchmark/eval summary,
+  documentation links, layout, license/attribution).
+- `docs/EVALS.md` — correctness/parity evidence and test results.
 - `docs/BENCHMARKS.md` — performance methodology, tables, commands.
 - `docs/ARCHITECTURE.md` — crates, pipeline, deterministic contracts.
 - `docs/PII.md` — country PII packs, overlap policy, limitations.
 - `docs/ROADMAP.md` — future work.
 - `docs/RELEASING.md` — this file.
 
-Keep benchmark/eval links in `README.md` updated whenever those documents are
-renamed or refreshed. Do not add Livive branding, project banners, or
-third-party badges; use only project-relevant badges (CI, license, Rust
-version, crates.io/docs.rs after publishing).
+Keep benchmark/eval links in `README.md` synchronized when those documents
+change. Do not add Livive branding, project banners, or unrelated third-party
+badges; use only project-relevant badges (CI, license, Rust edition,
+crates.io/docs.rs after publishing).
 
-## 4. CI
+## GitHub repository and CI
+
+Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
 
 `.github/workflows/ci.yml` runs format check, workspace tests, release build,
-and documentation build. **It will only pass on GitHub after section 1 is
-resolved** because the workflow does not check out sibling repositories.
-Options are to vendor/publish the dependencies or extend the workflow to clone
-the pinned sibling repositories.
+and documentation build. Because `ldlt-numrust` and `pacn` are now fetched from
+crates.io, a fresh GitHub checkout resolves those dependencies normally; only
+the workspace PII crates remain local path members. Any optional Python parity
+job should check out upstream Python `limpia` at a pinned commit in its own
+workflow.
 
-Suggested optional additions after public release:
-- a parity job that checks out upstream Python `limpia` at a pinned commit and
-  runs the documented comparison commands;
-- benchmark regression tracking (not gating at first);
-- `cargo clippy --workspace --all-targets` once existing non-blocking warnings
-  are cleaned up.
+## Pre-release checklist
 
-## 5. Pre-publication checklist
-
-- [ ] Choose and apply dependency strategy (section 1).
-- [ ] Verify from a fresh clone (with no sibling `~/git` crates) that
-      `cargo test --workspace` and `cargo build --release --bins` pass.
+- [x] Push source to GitHub (`jpeckenpaugh/ldlt-limpia-rs`).
+- [x] Publish `ldlt-numrust 0.1.0` to GitHub and crates.io.
+- [x] Use published `ldlt-numrust 0.1.0` / `pacn 0.1.0` in manifests.
+- [x] Add `version` requirements to internal path dependencies.
+- [x] Dry-run package `limpia-pii-core` successfully.
+- [ ] Publish `limpia-pii-core`, then country packs, then `limpia` (or dry-run
+      each dependent immediately after publishing its prerequisites).
 - [ ] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps`.
 - [ ] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
       `docs/EVALS.md`.
-- [ ] Add `CITATION.cff`/release notes as appropriate; preserve upstream
-      attribution to Gonzalo Fuentes / upstream `limpia`.
-- [ ] Confirm license: MIT, with upstream `LICENSE` preserved.
-- [ ] Create the GitHub repository under your account, push `main`, enable
-      Actions, and verify the CI badge URL in README matches the repository.
-- [ ] Tag `v0.1.0` and publish crates (optional, after dry-run packaging).
+- [ ] Add release notes/tag `v0.1.0`; preserve upstream attribution to Gonzalo
+      Fuentes / upstream `limpia` and MIT `LICENSE`.
+- [ ] Verify the CI badge URL in README matches the repository and Actions
+      pass.

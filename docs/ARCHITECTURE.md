@@ -17,11 +17,13 @@ reproduce its outputs byte-for-byte while improving throughput.
 | `limpia-pii-pe` | Peru: RUC, context-gated DNI, `+51` phones |
 | `limpia-pii-co` | Colombia: NIT, context-gated cédula, `+57` phones |
 
-Dependencies are local path crates only: [ldlt-numrust](https://github.com/jpeckenpaugh/ldlt-numrust)
-for NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
-for gzip. No external crates are pulled from crates.io and the workspace uses
-no `unsafe` code. See [`RELEASING.md`](RELEASING.md) for the pre-publication
-plan to make those path dependencies portable.
+Dependencies are the published zero-dependency crates
+[ldlt-numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for
+NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
+(`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
+`path`+`version` and are unpublished. No third-party crates outside this set
+and no `unsafe` code are used. See [`RELEASING.md`](RELEASING.md) for the
+crates.io publishing order.
 
 ## Data flow
 

@@ -21,5 +21,7 @@ versions use `0.x` while pre-publication.
 - Seeded eval-corpus generator `scripts/gen_eval_corpus.py`.
 
 ### Notes
-- Prepared locally; not yet pushed to GitHub. Local path dependencies on
-  `ldlt-numrust` and `pacn` must be resolved before public distribution.
+- Published to GitHub at <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
+- External dependencies `ldlt-numrust 0.1.0` and `pacn 0.1.0` are on
+  crates.io; workspace PII crates remain path+version dependencies pending
+  crates.io publication in order.

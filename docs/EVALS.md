@@ -106,7 +106,7 @@ compared output JSONL + report bytes:
 
 `limpia dedup corpus.jsonl out.jsonl --threshold 0.8 --num-perm 128`
 
-The Rust MinHasher now uses the `ldlt-numrust` path dependency (a `no_std` port
+The Rust MinHasher uses the `ldlt-numrust` crate (a `no_std` port
 of NumPy `SeedSequence`/`PCG64` plus `Generator.integers(..., dtype=uint64)`
 Lemire bounded sampling). Output JSONL and report JSON are **byte-identical**:
 
@@ -132,14 +132,15 @@ clustering 0.004 s, total 28,689 docs/s; `clusters: 3449 kept: 3449`
 ## Known limitations
 
 - Gzip (`.jsonl.gz`) is supported transparently through the local zero-dependency
-  `pacn` path dependency (`../../../ldlt-pacn`); see the dedicated section
+  `pacn` crate (`pacn = "0.1.0"`); see the dedicated section
   below. Compressed bytes differ from Python zlib's `.gz` bytes, while
   decompressed JSONL and reports are identical.
 - `.txt` benchmark reading and all JSONL output use UTF-8/LF; no timestamps in
   either report format.
-- The Rust crate uses local path dependencies on `../../../ldlt-numrust` (for the
-  NumPy-compatible RNG) and `../../../ldlt-pacn` (for streaming GZIP); it has
-  no external/crates.io dependencies and no `unsafe`.
+- External dependencies are the zero-dependency published crates
+  `ldlt-numrust = "0.1.0"` (NumPy-compatible RNG) and `pacn = "0.1.0"`
+  (streaming GZIP); workspace `limpia-pii-*` crates use path+version deps.
+  There is no `unsafe` code.
 
 ## Optimization pass
 
@@ -380,8 +381,8 @@ left untouched in `--pii-countries all`, but is still scrubbed as `<RUC>` in
 
 `read_jsonl` and `write_jsonl` transparently support paths ending in `.gz`. The
 implementation uses the local zero-dependency, `no_std`, `forbid(unsafe_code)`
-`pacn` crate via `pacn = { path = "../../../ldlt-pacn" }` in
-`crates/limpia/Cargo.toml` (no crates.io dependencies, no `unsafe`).
+`pacn` crate via `pacn = "0.1.0"` in `crates/limpia/Cargo.toml` (zero
+external dependencies beyond `pacn`/`ldlt-numrust`, no `unsafe`).
 
 ### Read path
 

@@ -10,4 +10,4 @@ keywords = ["pii", "peru", "ruc", "dni", "redaction"]
 categories = ["text-processing"]
 
 [dependencies]
-limpia-pii-core = { path = "../limpia-pii-core" }
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

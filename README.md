@@ -26,12 +26,12 @@ Upstream Python implementation: **[GonzaloFuentes1/limpia](https://github.com/Go
   (`CUIT`/`CUIL`, context-gated `DNI`, `+54`), Peru (`RUC`, context-gated
   `DNI`, `+51`), and Colombia (`NIT`, context-gated `CC`, `+57`).
 - **Deterministic streaming I/O.** Plain `.jsonl` and transparent `.jsonl.gz`
-  via the local zero-dependency `pacn` crate, with deterministic gzip headers
+  via the published zero-dependency `pacn` crate, with deterministic gzip headers
   (`MTIME=0`) and 64 KiB bounded buffers.
-- **Zero third-party crates, no `unsafe`.** Only local path dependencies on
-  `ldlt-numrust` and `ldlt-pacn`; everything else is implemented in the
-  workspace. See [Verification](#benchmarks-and-verification) for measured
-  results.
+- **Zero third-party crates, no `unsafe`.** External dependencies are the
+  published zero-dependency crates `ldlt-numrust` (0.1.0) and `pacn` (0.1.0);
+  the LatAm PII crates are workspace members. See
+  [Verification](#benchmarks-and-verification) for measured results.
 
 ## Benchmarks and verification
 
@@ -139,10 +139,11 @@ scripts/             reproducible eval-corpus generator
 
 ## Status and limitations
 
-- This repository is prepared locally; nothing is pushed to GitHub yet.
-- Local path dependencies on `../../../ldlt-numrust` and `../../../ldlt-pacn`
-  must be resolved (published crates, pinned git deps, or vendored) before a
-  fresh public clone or CI can build — see [`docs/RELEASING.md`](docs/RELEASING.md).
+- Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>. External
+  dependencies `ldlt-numrust` and `pacn` are published on crates.io; the
+  workspace PII crates are still `path`+`version` dependencies and must be
+  published in order before publishing `limpia` (see
+  [`docs/RELEASING.md`](docs/RELEASING.md)).
 - Compressed `.jsonl.gz` bytes differ from Python zlib archives, though
   decompressed JSONL and reports are byte-identical.
 - Ambiguous unlabelled multi-country PII overlaps are left untouched rather
