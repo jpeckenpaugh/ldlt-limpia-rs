@@ -49,6 +49,22 @@ order (they only depend on `limpia-pii-core 0.1.0`; for example
 country crates are available on crates.io. The five already-published packs
 (`cl,br,ar,pe,co` at `0.1.0`) need no republish unless their code changes.
 
+## Resumable publish helper
+
+`scripts/publish_release.py` publishes the 23 unpublished country crates
+(`0.1.0`) and then `limpia 0.1.3`. It queries the crates.io API to skip any
+crate/version already published, runs one `cargo publish -p <crate>` at a time,
+and handles HTTP 429 rate limits. By default it stops on the first rate limit
+and prints the exact UTC retry time and remaining plan; pass `--wait` to sleep
+and continue automatically in the same run. Because crates.io allows a burst of
+5 new crates then 1 new crate per 10 minutes, expect roughly 3 hours for all 23
+new packs.
+
+```sh
+python3 scripts/publish_release.py          # stop on rate limit, print next retry time
+python3 scripts/publish_release.py --wait   # sleep and continue unattended
+```
+
 ## Dry-run status
 
 - `cargo publish -p limpia-pii-core --dry-run` passed before publication.
