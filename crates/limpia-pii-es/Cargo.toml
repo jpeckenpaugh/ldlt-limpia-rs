@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-es"
+version = "0.1.0"
+edition = "2021"
+description = "Spanish PII rules (DNI, NIE, CIF and phone numbers) for limpia"
+license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "spain", "dni", "cif", "redaction"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

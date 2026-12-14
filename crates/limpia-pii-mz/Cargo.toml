@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-mz"
+version = "0.1.0"
+edition = "2021"
+description = "Mozambican PII rules (BI, NUIT and phone numbers) for limpia"
+license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "mozambique", "bi", "nuit", "redaction"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

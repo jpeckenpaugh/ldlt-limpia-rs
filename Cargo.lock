@@ -22,6 +22,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "limpia-pii-ao"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
 name = "limpia-pii-ar"
 version = "0.1.0"
 dependencies = [
@@ -61,7 +68,98 @@ name = "limpia-pii-core"
 version = "0.1.0"
 
 [[package]]
+name = "limpia-pii-cr"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-cu"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-cv"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-do"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
 name = "limpia-pii-ec"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-es"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-gq"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-gt"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-gw"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-hn"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-mx"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-mz"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-ni"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-pa"
 version = "0.1.0"
 dependencies = [
  "limpia-pii-core",
@@ -75,7 +173,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "limpia-pii-pt"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
 name = "limpia-pii-py"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-st"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-sv"
+version = "0.1.0"
+dependencies = [
+ "limpia-pii-core",
+]
+
+[[package]]
+name = "limpia-pii-tl"
 version = "0.1.0"
 dependencies = [
  "limpia-pii-core",

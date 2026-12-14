@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-gw"
+version = "0.1.0"
+edition = "2021"
+description = "Guinea-Bissau PII rules (BI, NIF and phone numbers) for limpia"
+license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "guinea-bissau", "bi", "nif", "redaction"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-mx"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Mexican PII rules (CURP, RFC and phone numbers) for limpia"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "mexico", "curp", "rfc", "redaction"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }

@@ -1,0 +1,13 @@
+[package]
+name = "limpia-pii-hn"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Honduran PII rules (DNI, RTN and phone numbers) for limpia"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "honduras", "dni", "rtn", "redaction"]
+categories = ["text-processing"]
+
+[dependencies]
+limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }
