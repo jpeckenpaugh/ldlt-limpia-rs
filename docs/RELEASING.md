@@ -12,7 +12,7 @@ numrust = "0.1.0"
 pacn = "0.1.0"
 ```
 
-- `numrust` — <https://github.com/jpeckenpaugh/numrust> /
+- `numrust` — <https://github.com/jpeckenpaugh/ldlt-numrust> /
   <https://crates.io/crates/numrust> (published 0.1.0)
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
@@ -81,7 +81,7 @@ workflow.
 ## Pre-release checklist
 
 - [x] Push source to GitHub (`jpeckenpaugh/ldlt-limpia-rs`).
-- [x] Publish `numrust 0.1.0` to GitHub and crates.io (renamed from `ldlt-numrust`).
+- [x] Publish `numrust 0.1.0` to crates.io from the `jpeckenpaugh/ldlt-numrust` repo (renamed from crate `ldlt-numrust`).
 - [x] Use published `numrust 0.1.0` / `pacn 0.1.0` in manifests; publish `limpia 0.1.1`; yank old `ldlt-numrust 0.1.0` and `limpia 0.1.0`.
 - [x] Add `version` requirements to internal path dependencies.
 - [x] Dry-run package `limpia-pii-core` successfully.

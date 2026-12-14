@@ -18,7 +18,7 @@ reproduce its outputs byte-for-byte while improving throughput.
 | `limpia-pii-co` | Colombia: NIT, context-gated cédula, `+57` phones |
 
 Dependencies are the published zero-dependency crates
-[numrust](https://github.com/jpeckenpaugh/numrust) (`0.1.0`) for
+[numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for
 NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
 (`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
 `path`+`version` and are unpublished. No third-party crates outside this set

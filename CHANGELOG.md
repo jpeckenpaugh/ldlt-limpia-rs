@@ -7,7 +7,7 @@ versions use `0.x` while pre-publication.
 
 ### Changed
 - Depend on `numrust 0.1.0` (renamed from `ldlt-numrust`; old crate yanked).
-- Updated imports, docs, and repository links to `jpeckenpaugh/numrust`.
+- Updated imports, docs, and repository links to `jpeckenpaugh/ldlt-numrust`.
 
 ## [0.1.0] - 2026-12-14
 
