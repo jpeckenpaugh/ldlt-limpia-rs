@@ -1,10 +1,8 @@
 //! PII scrubbing pipeline integration.
 //!
 //! The actual engine and generic rules live in `limpia-pii-core`; country
-//! rule packs live in `limpia-pii-cl`, `limpia-pii-br`, `limpia-pii-ar`,
-//! `limpia-pii-pe`, `limpia-pii-co`, `limpia-pii-bo`, `limpia-pii-ec`,
-//! `limpia-pii-py`, `limpia-pii-uy` and `limpia-pii-ve`. This module wires the
-//! default Chile pack (email -> RUT -> phone -> IPv4) and multi-country
+//! rule packs live in the 28 `limpia-pii-*` country crates. This module wires
+//! the default Chile pack (email -> RUT -> phone -> IPv4) and multi-country
 //! selections into limpia's [`Transform`] pipeline.
 
 use std::sync::OnceLock;
@@ -16,6 +14,8 @@ use crate::pipeline::Transform;
 
 /// Order used by the legacy `scrub` tuple return value.
 pub const TAG_ORDER: [&str; 4] = ["EMAIL", "RUT", "PHONE", "IP"];
+
+const VALID_CODES: &str = "cl, br, ar, pe, co, bo, ec, py, uy, ve, mx, gt, hn, sv, ni, cr, pa, cu, do, es, pt, gq, ao, mz, gw, cv, st, tl, all";
 
 /// Country PII packs supported by the Rust port.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -40,11 +40,47 @@ pub enum PiiCountry {
     Uy,
     /// Venezuela (V/E-prefixed or context-gated CI, checksum RIF, +58 phones).
     Ve,
+    /// Mexico (CURP, RFC, +52 phones).
+    Mx,
+    /// Guatemala (DPI/CUI, NIT, +502 phones).
+    Gt,
+    /// Honduras (context-gated DNI and RTN, +504 phones).
+    Hn,
+    /// El Salvador (DUI, NIT, +503 phones).
+    Sv,
+    /// Nicaragua (context-gated CI, RUC, +505 phones).
+    Ni,
+    /// Costa Rica (CI, context-gated DIMEX, +506 phones).
+    Cr,
+    /// Panama (CI, context-gated RUC, +507 phones).
+    Pa,
+    /// Cuba (context-gated CI, +53 phones).
+    Cu,
+    /// Dominican Republic (CEDULA, RNC, +1 809/829/849 phones).
+    Do,
+    /// Spain (DNI, NIE, CIF, +34 phones).
+    Es,
+    /// Portugal (NIF, context-gated CC, +351 phones).
+    Pt,
+    /// Equatorial Guinea (context-gated DNI and NIF, +240 phones).
+    Gq,
+    /// Angola (BI, context-gated NIF, +244 phones).
+    Ao,
+    /// Mozambique (context-gated BI and NUIT, +258 phones).
+    Mz,
+    /// Guinea-Bissau (context-gated BI and NIF, +245 phones).
+    Gw,
+    /// Cabo Verde (context-gated BI and NIF, +238 phones).
+    Cv,
+    /// Sao Tome and Principe (context-gated BI and NIF, +239 phones).
+    St,
+    /// Timor-Leste (context-gated BI and NIF, +670 phones).
+    Tl,
 }
 
 impl PiiCountry {
     /// All supported countries in canonical CLI order.
-    pub const ALL: [PiiCountry; 10] = [
+    pub const ALL: [PiiCountry; 28] = [
         PiiCountry::Cl,
         PiiCountry::Br,
         PiiCountry::Ar,
@@ -55,6 +91,24 @@ impl PiiCountry {
         PiiCountry::Py,
         PiiCountry::Uy,
         PiiCountry::Ve,
+        PiiCountry::Mx,
+        PiiCountry::Gt,
+        PiiCountry::Hn,
+        PiiCountry::Sv,
+        PiiCountry::Ni,
+        PiiCountry::Cr,
+        PiiCountry::Pa,
+        PiiCountry::Cu,
+        PiiCountry::Do,
+        PiiCountry::Es,
+        PiiCountry::Pt,
+        PiiCountry::Gq,
+        PiiCountry::Ao,
+        PiiCountry::Mz,
+        PiiCountry::Gw,
+        PiiCountry::Cv,
+        PiiCountry::St,
+        PiiCountry::Tl,
     ];
 
     /// Lowercase two-letter code used by `--pii-countries`.
@@ -70,6 +124,24 @@ impl PiiCountry {
             PiiCountry::Py => "py",
             PiiCountry::Uy => "uy",
             PiiCountry::Ve => "ve",
+            PiiCountry::Mx => "mx",
+            PiiCountry::Gt => "gt",
+            PiiCountry::Hn => "hn",
+            PiiCountry::Sv => "sv",
+            PiiCountry::Ni => "ni",
+            PiiCountry::Cr => "cr",
+            PiiCountry::Pa => "pa",
+            PiiCountry::Cu => "cu",
+            PiiCountry::Do => "do",
+            PiiCountry::Es => "es",
+            PiiCountry::Pt => "pt",
+            PiiCountry::Gq => "gq",
+            PiiCountry::Ao => "ao",
+            PiiCountry::Mz => "mz",
+            PiiCountry::Gw => "gw",
+            PiiCountry::Cv => "cv",
+            PiiCountry::St => "st",
+            PiiCountry::Tl => "tl",
         }
     }
 
@@ -86,8 +158,26 @@ impl PiiCountry {
             "py" => Ok(PiiCountry::Py),
             "uy" => Ok(PiiCountry::Uy),
             "ve" => Ok(PiiCountry::Ve),
+            "mx" => Ok(PiiCountry::Mx),
+            "gt" => Ok(PiiCountry::Gt),
+            "hn" => Ok(PiiCountry::Hn),
+            "sv" => Ok(PiiCountry::Sv),
+            "ni" => Ok(PiiCountry::Ni),
+            "cr" => Ok(PiiCountry::Cr),
+            "pa" => Ok(PiiCountry::Pa),
+            "cu" => Ok(PiiCountry::Cu),
+            "do" => Ok(PiiCountry::Do),
+            "es" => Ok(PiiCountry::Es),
+            "pt" => Ok(PiiCountry::Pt),
+            "gq" => Ok(PiiCountry::Gq),
+            "ao" => Ok(PiiCountry::Ao),
+            "mz" => Ok(PiiCountry::Mz),
+            "gw" => Ok(PiiCountry::Gw),
+            "cv" => Ok(PiiCountry::Cv),
+            "st" => Ok(PiiCountry::St),
+            "tl" => Ok(PiiCountry::Tl),
             other => Err(format!(
-                "invalid country code '{other}' (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)"
+                "invalid country code '{other}' (valid: {VALID_CODES})"
             )),
         }
     }
@@ -105,6 +195,24 @@ impl PiiCountry {
             PiiCountry::Py => limpia_pii_py::rules(),
             PiiCountry::Uy => limpia_pii_uy::rules(),
             PiiCountry::Ve => limpia_pii_ve::rules(),
+            PiiCountry::Mx => limpia_pii_mx::rules(),
+            PiiCountry::Gt => limpia_pii_gt::rules(),
+            PiiCountry::Hn => limpia_pii_hn::rules(),
+            PiiCountry::Sv => limpia_pii_sv::rules(),
+            PiiCountry::Ni => limpia_pii_ni::rules(),
+            PiiCountry::Cr => limpia_pii_cr::rules(),
+            PiiCountry::Pa => limpia_pii_pa::rules(),
+            PiiCountry::Cu => limpia_pii_cu::rules(),
+            PiiCountry::Do => limpia_pii_do::rules(),
+            PiiCountry::Es => limpia_pii_es::rules(),
+            PiiCountry::Pt => limpia_pii_pt::rules(),
+            PiiCountry::Gq => limpia_pii_gq::rules(),
+            PiiCountry::Ao => limpia_pii_ao::rules(),
+            PiiCountry::Mz => limpia_pii_mz::rules(),
+            PiiCountry::Gw => limpia_pii_gw::rules(),
+            PiiCountry::Cv => limpia_pii_cv::rules(),
+            PiiCountry::St => limpia_pii_st::rules(),
+            PiiCountry::Tl => limpia_pii_tl::rules(),
         }
     }
 }
@@ -112,13 +220,11 @@ impl PiiCountry {
 /// Parse a comma-separated list of country codes.
 ///
 /// Codes are case-insensitive and surrounding whitespace is ignored. `all`
-/// expands to `cl,br,ar,pe,co,bo,ec,py,uy,ve`. Duplicates are removed while preserving the
+/// expands to `cl,br,ar,pe,co,bo,ec,py,uy,ve,mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl`. Duplicates are removed while preserving the
 /// first-seen order. Empty input (or a list with no codes) is rejected.
 pub fn parse_countries(list: &str) -> Result<Vec<PiiCountry>, String> {
     if list.trim().is_empty() {
-        return Err(
-            "empty country list (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)".to_string(),
-        );
+        return Err(format!("empty country list (valid: {VALID_CODES})"));
     }
     let mut countries = Vec::new();
     for raw in list.split(',') {
@@ -140,13 +246,10 @@ pub fn parse_countries(list: &str) -> Result<Vec<PiiCountry>, String> {
         }
     }
     if countries.is_empty() {
-        return Err(
-            "empty country list (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)".to_string(),
-        );
+        return Err(format!("empty country list (valid: {VALID_CODES})"));
     }
     Ok(countries)
 }
-
 /// Build the rule pack for the selected countries in registration order.
 ///
 /// Generic email always runs first and IPv4 always last; country rules are

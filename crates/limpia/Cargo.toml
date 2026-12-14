@@ -1,6 +1,6 @@
 [package]
 name = "limpia"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 description = "Rust port of limpia: Spanish and Latin American pretraining data curation"
 license = "MIT"
@@ -23,3 +23,21 @@ limpia-pii-ec = { version = "0.1.0", path = "../limpia-pii-ec" }
 limpia-pii-py = { version = "0.1.0", path = "../limpia-pii-py" }
 limpia-pii-uy = { version = "0.1.0", path = "../limpia-pii-uy" }
 limpia-pii-ve = { version = "0.1.0", path = "../limpia-pii-ve" }
+limpia-pii-mx = { version = "0.1.0", path = "../limpia-pii-mx" }
+limpia-pii-gt = { version = "0.1.0", path = "../limpia-pii-gt" }
+limpia-pii-hn = { version = "0.1.0", path = "../limpia-pii-hn" }
+limpia-pii-sv = { version = "0.1.0", path = "../limpia-pii-sv" }
+limpia-pii-ni = { version = "0.1.0", path = "../limpia-pii-ni" }
+limpia-pii-cr = { version = "0.1.0", path = "../limpia-pii-cr" }
+limpia-pii-pa = { version = "0.1.0", path = "../limpia-pii-pa" }
+limpia-pii-cu = { version = "0.1.0", path = "../limpia-pii-cu" }
+limpia-pii-do = { version = "0.1.0", path = "../limpia-pii-do" }
+limpia-pii-es = { version = "0.1.0", path = "../limpia-pii-es" }
+limpia-pii-pt = { version = "0.1.0", path = "../limpia-pii-pt" }
+limpia-pii-gq = { version = "0.1.0", path = "../limpia-pii-gq" }
+limpia-pii-ao = { version = "0.1.0", path = "../limpia-pii-ao" }
+limpia-pii-mz = { version = "0.1.0", path = "../limpia-pii-mz" }
+limpia-pii-gw = { version = "0.1.0", path = "../limpia-pii-gw" }
+limpia-pii-cv = { version = "0.1.0", path = "../limpia-pii-cv" }
+limpia-pii-st = { version = "0.1.0", path = "../limpia-pii-st" }
+limpia-pii-tl = { version = "0.1.0", path = "../limpia-pii-tl" }

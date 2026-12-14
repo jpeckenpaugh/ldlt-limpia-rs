@@ -57,7 +57,7 @@ target/release/bench_dedup /tmp/limpia-eval/corpus.jsonl
 | Suite | Result |
 |---|---|
 | Python `.venv/bin/pytest` | 257 passed, 0 failed (2.74 s) |
-| Rust `cargo test --workspace` | 223 tests passed, 0 failed: 79 `limpia` unit + 125 PII-crate unit + 4 CLI parity + 14 PII-country + 1 doc-test (details below) |
+| Rust `cargo test --workspace` | 404 tests passed, 0 failed: 79 `limpia` unit + 304 PII-crate unit (20 core + 284 across 28 country packs) + 4 CLI parity + 16 PII-country + 1 doc-test (details below) |
 | Rust `cargo build --release --bins` | succeeded (only local path dependencies) |
 
 ## CLI parity findings
@@ -515,3 +515,105 @@ integration run; the default pipeline remains byte-identical to Python on
 `examples/sample_es.jsonl` for all four configs and on the 6,009-document
 corpus (2,194/6,009 kept). Repeated `--pii-countries all` runs produce
 byte-identical output JSONL and report JSON.
+
+## Worldwide Spanish/Portuguese PII expansion (Phase 4)
+
+The remaining 18 country packs complete coverage of all 28 sovereign Spanish-
+and Portuguese-speaking countries (the 10 South American packs plus Central/
+North America and the Caribbean, Europe/Africa, and Lusophone Africa/Asia).
+Optional territories (Puerto Rico, Macau) are not covered.
+
+| Crate | Rules / tags | Unit tests |
+|---|---|---:|
+| `limpia-pii-mx` | CURP (`CURP`), RFC incl. generic SAT RFCs (`RFC`), `+52` phones (`PHONE`) | 11 |
+| `limpia-pii-gt` | DPI/CUI (`DPI`), NIT (`NIT`), `+502` phones (`PHONE`) | 11 |
+| `limpia-pii-hn` | context-gated DNI (`DNI`), context-gated RTN (`RTN`), `+504` phones (`PHONE`) | 10 |
+| `limpia-pii-sv` | DUI (`DUI`), NIT (`NIT`), `+503` phones (`PHONE`) | 13 |
+| `limpia-pii-ni` | context-gated CI (`CI`), RUC (`RUC`), `+505` phones (`PHONE`) | 12 |
+| `limpia-pii-cr` | CI (`CI`), context-gated DIMEX (`DIMEX`), `+506` phones (`PHONE`) | 12 |
+| `limpia-pii-pa` | CI (`CI`), context-gated RUC (`RUC`), `+507` phones (`PHONE`) | 11 |
+| `limpia-pii-cu` | context-gated CI (`CI`), `+53` phones (`PHONE`) | 8 |
+| `limpia-pii-do` | CEDULA (`CEDULA`), RNC (`RNC`), `+1 809/829/849` phones (`PHONE`) | 10 |
+| `limpia-pii-es` | DNI (`DNI`), NIE (`NIE`), CIF (`CIF`), `+34` phones (`PHONE`) | 10 |
+| `limpia-pii-pt` | NIF (`NIF`), context-gated CC (`CC`), `+351` phones (`PHONE`) | 9 |
+| `limpia-pii-gq` | context-gated DNI (`DNI`), context-gated NIF (`NIF`), `+240` phones (`PHONE`) | 8 |
+| `limpia-pii-ao` | BI (`BI`), context-gated NIF (`NIF`), `+244` phones (`PHONE`) | 9 |
+| `limpia-pii-mz` | context-gated BI (`BI`), context-gated NUIT (`NUIT`), `+258` phones (`PHONE`) | 9 |
+| `limpia-pii-gw` | context-gated BI (`BI`), context-gated NIF (`NIF`), `+245` 9/7-digit phones (`PHONE`) | 9 |
+| `limpia-pii-cv` | context-gated BI/CNI (`BI`), context-gated NIF (`NIF`), `+238` 7-digit phones (`PHONE`) | 9 |
+| `limpia-pii-st` | context-gated BI (`BI`), context-gated NIF (`NIF`), `+239` 7-digit phones (`PHONE`) | 9 |
+| `limpia-pii-tl` | context-gated BI (`BI`), context-gated NIF/TIN (`NIF`), `+670` 8-digit phones (`PHONE`) | 9 |
+
+Integration changes:
+
+- `PiiCountry` extended with `Mx, Gt, Hn, Sv, Ni, Cr, Pa, Cu, Do, Es, Pt, Gq,
+  Ao, Mz, Gw, Cv, St, Tl`; codes `mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl`;
+  `all` expands to all 28 in canonical order (existing 10 then new 18).
+- `limpia` manifest bumped to `0.1.3` (unreleased) with path+version deps on
+  the 18 new `0.1.0` crates; CLI `--pii-countries` help lists all 28 codes.
+  Default Chile `--pii`/`scrub()` behavior and legacy tag order are unchanged.
+- `tests/pii_countries.rs` extends the per-country CLI fixtures for all 18 new
+  packs (valid fixtures plus unlabelled/context-gate and invalid-checksum
+  negatives), adds a 28-country `--pii-countries all` tag/counter/idempotency
+  test covering all 27 tags and all 28 phone prefixes, verifies `all` equals the
+  explicit 28-code list, and documents cross-pack `Cédula` and shared-label
+  ambiguity behavior (left untouched in all-mode, scrubbed in single-country
+  mode).
+- Docs updated for all 28 countries: `README.md`, `docs/PII.md`,
+  `docs/ARCHITECTURE.md`, `docs/EVALS.md`, `docs/RELEASING.md`,
+  `docs/ROADMAP.md`, `CHANGELOG.md`.
+
+Limitations and precision-first decisions:
+
+- Context-gated packs (HN DNI/RTN, NI cédula and cédula-style RUC, CR DIMEX and
+  plain CI, PA plain CI/RUC, CU CI, GQ DNI/NIF, PT CC, AO NIF, MZ BI/NUIT,
+  GW/CV/ST/TL BI/NIF) require immediate labels where no authoritative public
+  checksum is available; unlabelled numbers are preserved.
+- Shared `Cédula` hints across EC `CEDULA`, CO `CC`, GQ/HN `DNI`, PA/CR/NI `CI`,
+  and GT `DPI` intentionally leave truly ambiguous spans untouched in all-mode
+  (precision-first); single-country mode or an unambiguous label scrubs them.
+- Shared-tag overlaps (`CI`, `DNI`, `NIF`, `BI`, `CC`) are applied/counted
+  once; overlapping same-prefix phone rules are disjoint by country code.
+- Checksum-validated rules verify format/check-digit consistency, not issuance.
+  Deliberately out of scope: Ecuador company/public RUCs, Costa Rican cédula
+  jurídica/NITE, Cuban NIT, shorter legacy Guatemalan NIT bodies, legacy
+  leading-zero Spanish NIE, Timor-Leste 7-digit fixed lines, and historic
+  genuine Dominican checksum exceptions.
+
+Test results after integration:
+
+| Suite | Result |
+|---|---|
+| `cargo test --workspace` | 404 passed, 0 failed |
+| `limpia` unit | 79 passed |
+| `limpia-pii-core` unit | 20 passed |
+| Existing 10 South American packs (`cl,br,ar,pe,co,bo,ec,py,uy,ve`) | 8 / 11 / 11 / 11 / 9 / 9 / 12 / 11 / 11 / 12 passed (105 total) |
+| New 18 packs (table above) | 179 passed |
+| `tests/cli_parity.rs` | 4 passed |
+| `tests/pii_countries.rs` | 16 passed |
+| `limpia-pii-core` doc-test | 1 passed |
+| `cargo fmt --all --check` | passed |
+| `cargo build --release --bins` | succeeded |
+| `cargo doc --workspace --no-deps` | succeeded (pre-existing bench_dedup rustdoc warnings only) |
+
+Validation (default `--pii` Chile parity, release binary vs upstream Python
+`.venv/bin/limpia`):
+
+- `examples/sample_es.jsonl` with `--exact-dedup --decontam
+  examples/benchmark_es.jsonl --pii` for `--lang es`, `pt`, `es-fineweb2`,
+  `pt-fineweb2`: output JSONL and report JSON are **byte-identical** (`cmp`).
+- `/tmp/limpia-eval/corpus.jsonl` with `--lang es --exact-dedup --pii`:
+  output JSONL and report JSON are **byte-identical** (`cmp`; 2,194/6,009 kept,
+  default Chile counters unchanged).
+- `--pii-countries all` comprehensive smoke (1 doc spanning all 28 countries,
+  27 tags, 28 phone prefixes): repeated runs produce byte-identical output
+  JSONL and report JSON; all identifiers are scrubbed with expected tags and
+  counters: `BI` 6, `CC` 2, `CEDULA` 2, `CI` 8, `CIF` 1, `CNPJ` 1, `CPF` 1,
+  `CUIL` 1, `CUIT` 1, `CURP` 1, `DIMEX` 1, `DNI` 5, `DPI` 1, `DUI` 1, `EMAIL` 1,
+  `IP` 1, `NIE` 1, `NIF` 7, `NIT` 4, `NUIT` 1, `PHONE` 28, `RFC` 1, `RIF` 1,
+  `RNC` 1, `RTN` 1, `RUC` 5, `RUT` 2.
+- All-mode ambiguous `Cédula` samples (`Cédula 12345678`,
+  `Cédula 1710034065`, `Cédula 1234567890101`) remain untouched by design;
+  single-country mode scrubs them (`gq`/`pa`/`co` → DNI/CI/CC; `ec` → CEDULA;
+  `ni`/`hn`/`gt` → CI/DNI/DPI), and explicit labels disambiguate
+  (`DNI 1234567890101` → `<DNI>`).

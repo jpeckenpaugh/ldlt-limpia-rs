@@ -218,6 +218,114 @@ fn each_country_pack_via_cli() {
             "Cliente: Cédula <CI>, <CI>, RIF <RIF>, cel <PHONE> y fijo <PHONE>; inválido J-30468971-4.",
             &[("CI", 2), ("RIF", 1), ("PHONE", 2)],
         ),
+        (
+            "mx",
+            "Cliente: a@b.mx, CURP BOXW310820HNERXN09, RFC GODE-561231-GR8, tel +52 55 1234 5678, IP 10.0.0.5; inválida CURP BOXW310820HNERXN08.",
+            "Cliente: <EMAIL>, CURP <CURP>, RFC <RFC>, tel <PHONE>, IP <IP>; inválida CURP BOXW310820HNERXN08.",
+            &[("EMAIL", 1), ("CURP", 1), ("RFC", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "gt",
+            "Cliente: a@b.gt, DPI 1234 56789 0101, NIT 3602978-5, tel +502 2345 6789, IP 10.0.0.6; inválido DPI 5486270650101.",
+            "Cliente: <EMAIL>, DPI <DPI>, NIT <NIT>, tel <PHONE>, IP <IP>; inválido DPI 5486270650101.",
+            &[("EMAIL", 1), ("DPI", 1), ("NIT", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "hn",
+            "Cliente: a@b.hn, DNI 0801-1990-12345, RTN 0801-1990-123456, tel +504 2222 3333, IP 10.0.0.7; sin etiqueta 0801199012345 y 08011990123456.",
+            "Cliente: <EMAIL>, DNI <DNI>, RTN <RTN>, tel <PHONE>, IP <IP>; sin etiqueta 0801199012345 y 08011990123456.",
+            &[("EMAIL", 1), ("DNI", 1), ("RTN", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "sv",
+            "Cliente: a@b.sv, DUI 12345678-4, NIT 0614-050707-104-8, tel +503 2222 3333, IP 10.0.0.8; inválido DUI 12345678-3.",
+            "Cliente: <EMAIL>, DUI <DUI>, NIT <NIT>, tel <PHONE>, IP <IP>; inválido DUI 12345678-3.",
+            &[("EMAIL", 1), ("DUI", 1), ("NIT", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "ni",
+            "Cliente: a@b.ni, CI 001-010190-0001, RUC J0310000000001, tel +505 2222 3333, IP 10.0.0.9; sin etiqueta 001-010190-0001.",
+            "Cliente: <EMAIL>, CI <CI>, RUC <RUC>, tel <PHONE>, IP <IP>; sin etiqueta 001-010190-0001.",
+            &[("EMAIL", 1), ("CI", 1), ("RUC", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "cr",
+            "Cliente: a@b.cr, CI 1-1234-5678, DIMEX 117200012345, tel +506 2222 3333, IP 10.0.0.10; sin etiqueta 112345678 y 117200012345.",
+            "Cliente: <EMAIL>, CI <CI>, DIMEX <DIMEX>, tel <PHONE>, IP <IP>; sin etiqueta 112345678 y 117200012345.",
+            &[("EMAIL", 1), ("CI", 1), ("DIMEX", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "pa",
+            "Cliente: a@b.pa, Cédula 8-123-4567, RUC 123456-1-2020, tel +507 6123 4567, IP 10.0.0.11; sin etiqueta 12345678 y 123456-1-2020.",
+            "Cliente: <EMAIL>, Cédula <CI>, RUC <RUC>, tel <PHONE>, IP <IP>; sin etiqueta 12345678 y 123456-1-2020.",
+            &[("EMAIL", 1), ("CI", 1), ("RUC", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "cu",
+            "Cliente: a@b.cu, Carné de Identidad 91021027775, tel +53 7 123 4567, IP 10.0.0.12; sin etiqueta 91021027775.",
+            "Cliente: <EMAIL>, Carné de Identidad <CI>, tel <PHONE>, IP <IP>; sin etiqueta 91021027775.",
+            &[("EMAIL", 1), ("CI", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "do",
+            "Cliente: a@b.do, Cédula 402-2057991-2, RNC 1-01-85014-2, tel +1 809 555 0100, IP 10.0.0.13; inválida 402-2057991-3.",
+            "Cliente: <EMAIL>, Cédula <CEDULA>, RNC <RNC>, tel <PHONE>, IP <IP>; inválida 402-2057991-3.",
+            &[("EMAIL", 1), ("CEDULA", 1), ("RNC", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "es",
+            "Cliente: a@b.es, DNI 12.345.678-Z, NIE X-1234567-L, CIF A28015865, tel +34 612 345 678, IP 10.0.0.14; inválido 12345678A.",
+            "Cliente: <EMAIL>, DNI <DNI>, NIE <NIE>, CIF <CIF>, tel <PHONE>, IP <IP>; inválido 12345678A.",
+            &[("EMAIL", 1), ("DNI", 1), ("NIE", 1), ("CIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "pt",
+            "Cliente: a@b.pt, NIF 123 456 789, CC 12345678 9 ZZ4, tel +351 912 345 678, IP 10.0.0.15; sin etiqueta 12345678 9 ZZ4 e inválido 123456780.",
+            "Cliente: <EMAIL>, NIF <NIF>, CC <CC>, tel <PHONE>, IP <IP>; sin etiqueta 12345678 9 ZZ4 e inválido 123456780.",
+            &[("EMAIL", 1), ("NIF", 1), ("CC", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "gq",
+            "Cliente: a@b.gq, DNI 12345678, NIF A12345678, tel +240 222 123 456, IP 10.0.0.16; sin etiqueta 12345678 y A12345678.",
+            "Cliente: <EMAIL>, DNI <DNI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 12345678 y A12345678.",
+            &[("EMAIL", 1), ("DNI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "ao",
+            "Cliente: a@b.ao, BI 000000000LA000, NIF 5410003691, tel +244 923 123 456, IP 10.0.0.17; sin etiqueta 5410003691.",
+            "Cliente: <EMAIL>, BI <BI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 5410003691.",
+            &[("EMAIL", 1), ("BI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "mz",
+            "Cliente: a@b.mz, BI 050123456789A, NUIT 400339910, tel +258 84 123 4567, IP 10.0.0.18; sin etiqueta 050123456789A y 400339910.",
+            "Cliente: <EMAIL>, BI <BI>, NUIT <NUIT>, tel <PHONE>, IP <IP>; sin etiqueta 050123456789A y 400339910.",
+            &[("EMAIL", 1), ("BI", 1), ("NUIT", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "gw",
+            "Cliente: a@b.gw, BI 123456789, NIF 112345678, tel +245 955 123 456, IP 10.0.0.19; sin etiqueta 123456789 y 112345678.",
+            "Cliente: <EMAIL>, BI <BI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 123456789 y 112345678.",
+            &[("EMAIL", 1), ("BI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "cv",
+            "Cliente: a@b.cv, BI 19900101M0014, NIF 100123456, tel +238 991 12 34, IP 10.0.0.20; sin etiqueta 19900101M0014 y 100123456.",
+            "Cliente: <EMAIL>, BI <BI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 19900101M0014 y 100123456.",
+            &[("EMAIL", 1), ("BI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "st",
+            "Cliente: a@b.st, BI 123456, NIF 123456789, tel +239 991 2345, IP 10.0.0.21; sin etiqueta 123456 y 123456789.",
+            "Cliente: <EMAIL>, BI <BI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 123456 y 123456789.",
+            &[("EMAIL", 1), ("BI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
+        (
+            "tl",
+            "Cliente: a@b.tl, BI 123456789012, NIF 4999227, tel +670 7721 2345, IP 10.0.0.22; sin etiqueta 123456789012 y 4999227.",
+            "Cliente: <EMAIL>, BI <BI>, NIF <NIF>, tel <PHONE>, IP <IP>; sin etiqueta 123456789012 y 4999227.",
+            &[("EMAIL", 1), ("BI", 1), ("NIF", 1), ("PHONE", 1), ("IP", 1)],
+        ),
     ];
     for (code, input, expected, counters) in cases {
         let cli = run_pii_case(code, Some(code), &[("doc", input)]);
@@ -578,32 +686,36 @@ fn south_america_all_mode_tags_and_counters() {
 
 #[test]
 fn new_country_codes_parse_and_roundtrip() {
-    for code in ["bo", "ec", "py", "uy", "ve", "BO", " Ec ", "pY", "UY", "VE"] {
+    let codes = [
+        "cl", "br", "ar", "pe", "co", "bo", "ec", "py", "uy", "ve", "mx", "gt", "hn", "sv", "ni",
+        "cr", "pa", "cu", "do", "es", "pt", "gq", "ao", "mz", "gw", "cv", "st", "tl",
+    ];
+    for code in codes {
         let parsed = parse_countries(code).unwrap();
         assert_eq!(parsed.len(), 1);
-        assert_eq!(parsed[0].code(), code.trim().to_ascii_lowercase());
+        assert_eq!(parsed[0].code(), code);
+        let upper = parse_countries(&format!(" {} ", code.to_ascii_uppercase())).unwrap();
+        assert_eq!(upper, parsed);
     }
+    let all = parse_countries("all").unwrap();
+    assert_eq!(all.len(), 28);
+    assert_eq!(all, PiiCountry::ALL.to_vec());
     assert_eq!(
-        parse_countries("all").unwrap(),
+        all.iter().map(|c| c.code()).collect::<Vec<_>>(),
+        codes.to_vec()
+    );
+    assert_eq!(
+        parse_countries("ve, bo, mx, VE, ec, do").unwrap(),
         vec![
-            PiiCountry::Cl,
-            PiiCountry::Br,
-            PiiCountry::Ar,
-            PiiCountry::Pe,
-            PiiCountry::Co,
-            PiiCountry::Bo,
-            PiiCountry::Ec,
-            PiiCountry::Py,
-            PiiCountry::Uy,
             PiiCountry::Ve,
+            PiiCountry::Bo,
+            PiiCountry::Mx,
+            PiiCountry::Ec,
+            PiiCountry::Do,
         ]
     );
-    assert_eq!(
-        parse_countries("ve, bo, VE, ec").unwrap(),
-        vec![PiiCountry::Ve, PiiCountry::Bo, PiiCountry::Ec,]
-    );
     let err = parse_countries("cl,zz").unwrap_err();
-    for code in ["bo", "ec", "py", "uy", "ve", "all"] {
+    for code in codes.iter().chain(["all"].iter()) {
         assert!(err.contains(code), "err={err}");
     }
 }
@@ -745,4 +857,190 @@ fn library_api_tag_order_and_selection() {
     let (text, counts) = scrub_with_countries("+55 11 91234-5678", &[PiiCountry::Br]);
     assert_eq!(text, "<PHONE>");
     assert_eq!(counts.iter().find(|(t, _)| t == "PHONE").unwrap().1, 1);
+}
+
+#[test]
+fn worldwide_all_mode_tags_and_counters() {
+    let input = concat!(
+        "a@multi.com ",
+        "cl RUT 12.345.678-5 ",
+        "br CPF 529.982.247-25 CNPJ 12.345.678/0001-95 ",
+        "ar CUIT 30-12345678-1 CUIL 20-12345678-6 DNI 12.345.678 ",
+        "pe RUC 20100070970 DNI 12345678 ",
+        "co NIT 900.123.456-8 CC 1.020.304.050 ",
+        "bo CI 12.345.678 NIT 1234567890 ",
+        "ec 1710034065 RUC 1710034065001 ",
+        "py CI 12.345.678 RUC 80012345-0 ",
+        "uy CI 1.234.567-2 RUT 21-100342-001-7 ",
+        "ve Cédula V-12.345.678 RIF J-07013380-5 ",
+        "mx CURP BOXW310820HNERXN09 RFC GODE-561231-GR8 ",
+        "gt DPI 1234 56789 0101 NIT 3602978-5 ",
+        "hn DNI 0801-1990-12345 RTN 0801-1990-123456 ",
+        "sv DUI 12345678-4 NIT 0614-050707-104-8 ",
+        "ni CI 001-010190-0001 RUC J0310000000001 ",
+        "cr CI 1-1234-5678 DIMEX 117200012345 ",
+        "pa Cédula 8-123-4567 RUC 123456-1-2020 ",
+        "cu Carné de Identidad 91021027775 ",
+        "do Cédula 402-2057991-2 RNC 1-01-85014-2 ",
+        "es DNI 12345678Z NIE X-1234567-L CIF A28015865 ",
+        "pt NIF 123 456 789 CC 12345678 9 ZZ4 ",
+        "gq Documento de Identidad 12345678 NIF A12345678 ",
+        "ao BI 000000000LA000 NIF 5410003691 ",
+        "mz BI 050123456789A NUIT 400339910 ",
+        "gw BI 123456789 NIF 112345678 ",
+        "cv BI 19900101M0014 NIF 100123456 ",
+        "st BI 123456 NIF 123456789 ",
+        "tl BI 123456789012 NIF 4999227 ",
+        "phones +56 9 8765 4321 +55 11 91234-5678 +54 9 11 1234 5678 ",
+        "+51 9 8765 4321 +57 300 123 4567 +591 7 123 4567 ",
+        "+593 99 123 4567 +595 981 123 456 +598 99 123 456 +58 412 123 4567 ",
+        "+52 55 1234 5678 +502 2345 6789 +504 2222 3333 +503 2222 3333 ",
+        "+505 2222 3333 +506 2222 3333 +507 6123 4567 +53 7 123 4567 ",
+        "+1 809 555 0100 +34 612 345 678 +351 912 345 678 +240 222 123 456 ",
+        "+244 923 123 456 +258 84 123 4567 +245 955 123 456 +238 991 12 34 ",
+        "+239 991 2345 +670 7721 2345 ",
+        "ip 192.168.0.1"
+    );
+    let expected = concat!(
+        "<EMAIL> ",
+        "cl RUT <RUT> ",
+        "br CPF <CPF> CNPJ <CNPJ> ",
+        "ar CUIT <CUIT> CUIL <CUIL> DNI <DNI> ",
+        "pe RUC <RUC> DNI <DNI> ",
+        "co NIT <NIT> CC <CC> ",
+        "bo CI <CI> NIT <NIT> ",
+        "ec <CEDULA> RUC <RUC> ",
+        "py CI <CI> RUC <RUC> ",
+        "uy CI <CI> RUT <RUT> ",
+        "ve Cédula <CI> RIF <RIF> ",
+        "mx CURP <CURP> RFC <RFC> ",
+        "gt DPI <DPI> NIT <NIT> ",
+        "hn DNI <DNI> RTN <RTN> ",
+        "sv DUI <DUI> NIT <NIT> ",
+        "ni CI <CI> RUC <RUC> ",
+        "cr CI <CI> DIMEX <DIMEX> ",
+        "pa Cédula <CI> RUC <RUC> ",
+        "cu Carné de Identidad <CI> ",
+        "do Cédula <CEDULA> RNC <RNC> ",
+        "es DNI <DNI> NIE <NIE> CIF <CIF> ",
+        "pt NIF <NIF> CC <CC> ",
+        "gq Documento de Identidad <DNI> NIF <NIF> ",
+        "ao BI <BI> NIF <NIF> ",
+        "mz BI <BI> NUIT <NUIT> ",
+        "gw BI <BI> NIF <NIF> ",
+        "cv BI <BI> NIF <NIF> ",
+        "st BI <BI> NIF <NIF> ",
+        "tl BI <BI> NIF <NIF> ",
+        "phones <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> ",
+        "ip <IP>"
+    );
+    let cli = run_pii_case("worldwide-all", Some("all"), &[("doc", input)]);
+    assert_eq!(cli.code, 0, "stderr={}", cli.stderr);
+    assert_eq!(cli.texts, vec![expected.to_string()]);
+    assert_counters(
+        &cli,
+        &[
+            ("BI", 6),
+            ("CC", 2),
+            ("CEDULA", 2),
+            ("CIF", 1),
+            ("CI", 8),
+            ("CNPJ", 1),
+            ("CPF", 1),
+            ("CUIL", 1),
+            ("CUIT", 1),
+            ("CURP", 1),
+            ("DIMEX", 1),
+            ("DNI", 5),
+            ("DPI", 1),
+            ("DUI", 1),
+            ("EMAIL", 1),
+            ("IP", 1),
+            ("NIF", 7),
+            ("NIE", 1),
+            ("NIT", 4),
+            ("NUIT", 1),
+            ("PHONE", 28),
+            ("RFC", 1),
+            ("RIF", 1),
+            ("RNC", 1),
+            ("RTN", 1),
+            ("RUC", 5),
+            ("RUT", 2),
+        ],
+    );
+
+    let explicit = run_pii_case(
+        "worldwide-explicit",
+        Some("cl,br,ar,pe,co,bo,ec,py,uy,ve,mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl"),
+        &[("doc", input)],
+    );
+    assert_eq!(explicit.code, 0, "stderr={}", explicit.stderr);
+    assert_eq!(explicit.texts, cli.texts);
+    assert_eq!(
+        explicit.report.get("steps"),
+        cli.report.get("steps"),
+        "all and explicit 28-country lists must match"
+    );
+
+    // Idempotent: re-running on already-scrubbed output changes nothing.
+    let second = run_pii_case("worldwide-idem", Some("all"), &[("doc", &cli.texts[0])]);
+    assert_eq!(second.code, 0, "stderr={}", second.stderr);
+    assert_eq!(second.texts, cli.texts);
+    let steps = second.report.get("steps").unwrap().as_array().unwrap();
+    let pii = &steps[0];
+    assert_eq!(int(pii, "modified"), 0);
+    assert!(pii.get("counters").unwrap().as_object().unwrap().is_empty());
+}
+
+#[test]
+fn shared_cedula_and_nif_labels_precision_first_in_all_mode() {
+    // `Cédula 12345678` matches GQ DNI, PA CI and CO CC (all with a `Cédula`
+    // hint), so all-mode must leave it untouched rather than guess. Single
+    // country mode still scrubs it with that country's tag.
+    let text = "Cédula 12345678.";
+    let all = run_pii_case("cedula8-all", Some("all"), &[("doc", text)]);
+    assert_eq!(all.code, 0, "stderr={}", all.stderr);
+    assert_eq!(all.texts, vec![text.to_string()]);
+    assert_counters(&all, &[]);
+    for (code, tag) in [("gq", "DNI"), ("pa", "CI"), ("co", "CC")] {
+        let single = run_pii_case(code, Some(code), &[("doc", text)]);
+        assert_eq!(single.code, 0, "code={code} stderr={}", single.stderr);
+        assert_eq!(
+            single.texts,
+            vec![format!("Cédula <{tag}>.")],
+            "code={code}"
+        );
+        assert_counters(&single, &[(tag, 1)]);
+    }
+
+    // 13-digit cédula shapes overlap HN DNI, GT DPI and NI CI with shared
+    // `Cédula` hints; all-mode leaves the ambiguous span untouched while an
+    // explicit `DNI` label disambiguates HN DNI from GT DPI.
+    let all13 = run_pii_case(
+        "cedula13-all",
+        Some("all"),
+        &[("doc", "Cédula 1234567890101.")],
+    );
+    assert_eq!(all13.code, 0, "stderr={}", all13.stderr);
+    assert_eq!(all13.texts, vec!["Cédula 1234567890101.".to_string()]);
+    assert_counters(&all13, &[]);
+    let hn = run_pii_case("dni13-all", Some("all"), &[("doc", "DNI 1234567890101.")]);
+    assert_eq!(hn.code, 0, "stderr={}", hn.stderr);
+    assert_eq!(hn.texts, vec!["DNI <DNI>.".to_string()]);
+    assert_counters(&hn, &[("DNI", 1)]);
+
+    // CR and PA share the `CI` tag for `X-XXXX-XXXX` cédulas, so all-mode
+    // scrubs the overlap once.
+    let ci = run_pii_case("ci-cr-pa", Some("all"), &[("doc", "Cédula 1-1234-5678.")]);
+    assert_eq!(ci.code, 0, "stderr={}", ci.stderr);
+    assert_eq!(ci.texts, vec!["Cédula <CI>.".to_string()]);
+    assert_counters(&ci, &[("CI", 1)]);
 }

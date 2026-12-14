@@ -34,7 +34,8 @@ const RUN_USAGE: &str =
                     [--decontam-min-fraction F]\n\
 \n\
 PII country codes for --pii-countries (comma-separated, case-insensitive):\n\
-  cl, br, ar, pe, co, bo, ec, py, uy, ve, or all (all 10 countries; default cl)\n";
+  cl, br, ar, pe, co, bo, ec, py, uy, ve, mx, gt, hn, sv, ni, cr, pa, cu, do,\n\
+  es, pt, gq, ao, mz, gw, cv, st, tl, or all (all 28 countries; default cl)\n";
 
 const DEDUP_USAGE: &str =
     "usage: limpia dedup <input> <output> [--report PATH] [--text-key K] [--id-key K]\n\

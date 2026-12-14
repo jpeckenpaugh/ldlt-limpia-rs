@@ -18,13 +18,21 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## PII expansion
 
-- **Completed:** all South American Spanish/Portuguese-speaking countries now
-  have PII packs (Chile, Brazil, Argentina, Peru, Colombia, Bolivia, Ecuador,
-  Paraguay, Uruguay, Venezuela) selectable via `--pii-countries` / `all`.
-- Future expansion: Central America (e.g. Mexico, Guatemala, Costa Rica,
-  Panama), the Caribbean, and additional identifier types/company RUC schemes
-  (e.g. Ecuadorian company/public RUCs), following the
-  `limpia-pii-core`/`limpia-pii-cl` pattern.
+- **Completed:** all 28 sovereign Spanish- and Portuguese-speaking countries
+  now have PII packs selectable via `--pii-countries` / `all`:
+  - South America (10): Chile, Brazil, Argentina, Peru, Colombia, Bolivia,
+    Ecuador, Paraguay, Uruguay, Venezuela.
+  - Central/North America and the Caribbean (9): Mexico, Guatemala, Honduras,
+    El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Dominican Republic.
+  - Europe/Africa (3): Spain, Portugal, Equatorial Guinea.
+  - Lusophone Africa/Asia (6): Angola, Mozambique, Guinea-Bissau, Cabo Verde,
+    Sao Tome and Principe, Timor-Leste.
+- Remaining optional expansion: non-sovereign territories (Puerto Rico, Macau),
+  US Spanish-language identifier/phone formats, and additional identifier types
+  or company schemes (e.g. Ecuadorian company/public RUCs, Costa Rican cédula
+  jurídica/NITE, Cuban NIT, Guatemalan legacy short NITs), plus new
+  authoritative checksum algorithms for currently context-gated packs if
+  official specifications become available.
 - Consider optional local-format phone rules behind explicit flags with strong
   context requirements (country-code-prefixed rules stay the default for
   precision).

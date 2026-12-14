@@ -4,17 +4,35 @@ version = 4
 
 [[package]]
 name = "limpia"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
+ "limpia-pii-ao",
  "limpia-pii-ar",
  "limpia-pii-bo",
  "limpia-pii-br",
  "limpia-pii-cl",
  "limpia-pii-co",
  "limpia-pii-core",
+ "limpia-pii-cr",
+ "limpia-pii-cu",
+ "limpia-pii-cv",
+ "limpia-pii-do",
  "limpia-pii-ec",
+ "limpia-pii-es",
+ "limpia-pii-gq",
+ "limpia-pii-gt",
+ "limpia-pii-gw",
+ "limpia-pii-hn",
+ "limpia-pii-mx",
+ "limpia-pii-mz",
+ "limpia-pii-ni",
+ "limpia-pii-pa",
  "limpia-pii-pe",
+ "limpia-pii-pt",
  "limpia-pii-py",
+ "limpia-pii-st",
+ "limpia-pii-sv",
+ "limpia-pii-tl",
  "limpia-pii-uy",
  "limpia-pii-ve",
  "numrust",

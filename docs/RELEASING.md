@@ -18,23 +18,36 @@ pacn = "0.1.0"
   <https://crates.io/crates/pacn> (published 0.1.0)
 
 Published on crates.io: `limpia 0.1.1` (updated to depend on
-`numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and
-`limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The old `ldlt-numrust 0.1.0` and
-`limpia 0.1.0` releases are yanked in favor of the renamed/re-published
-versions.
+`numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and the five original South
+American packs `limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The old `ldlt-numrust
+0.1.0` and `limpia 0.1.0` releases are yanked in favor of the
+renamed/re-published versions. (Verified against the crates.io API at
+integration time: `cl/br/ar/pe/co` are published at `0.1.0`; `bo/ec/py/uy/ve`
+and the 18 new packs do not yet exist on crates.io.)
 
-Unpublished / in-repo:
+Unpublished / in-repo at version `0.1.0`:
 
-- `limpia-pii-bo`, `limpia-pii-ec`, `limpia-pii-py`, `limpia-pii-uy`,
-  `limpia-pii-ve` at `0.1.0` (new South American packs, not yet published).
-- `limpia 0.1.2` (unreleased; wires in the five new packs, depends on them via
-  path+version).
+- `limpia-pii-{bo,ec,py,uy,ve}` (the remaining five South American packs from
+  the 0.1.2 cycle, still unpublished).
+- `limpia-pii-{mx,gt,hn,sv,ni,cr,pa,cu,do}` (Mexico, Guatemala, Honduras,
+  El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Dominican Republic).
+- `limpia-pii-{es,pt,gq}` (Spain, Portugal, Equatorial Guinea).
+- `limpia-pii-{ao,mz,gw,cv,st,tl}` (Angola, Mozambique, Guinea-Bissau,
+  Cabo Verde, Sao Tome and Principe, Timor-Leste).
 
-Publish order when releasing 0.1.2: `limpia-pii-core 0.1.0` (already
-published) -> publish all 10 country crates `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve}
-0.1.0` (existing five already published; publish the new five) -> publish
-`limpia 0.1.2`. Do not publish `limpia 0.1.2` before the five new country
-crates are available on crates.io.
+That is 23 unpublished country crates at `0.1.0` in addition to the five
+already published (`cl,br,ar,pe,co`), for all 28 country packs total. The CLI
+and library `limpia 0.1.3` is unreleased (supersedes the in-repo 0.1.2
+version, which was never published; it wires in all 28 country packs via
+path+version dependencies).
+
+Publish order when releasing 0.1.3: `limpia-pii-core 0.1.0` (already
+published) -> publish the 23 unpublished country crates at `0.1.0` in dependency
+order (they only depend on `limpia-pii-core 0.1.0`; for example
+`limpia-pii-{bo,ec,py,uy,ve,mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl}`)
+-> publish `limpia 0.1.3`. Do not publish `limpia 0.1.3` before all 23 new
+country crates are available on crates.io. The five already-published packs
+(`cl,br,ar,pe,co` at `0.1.0`) need no republish unless their code changes.
 
 ## Dry-run status
 
@@ -102,6 +115,8 @@ workflow.
 - [ ] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps`.
 - [ ] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
       `docs/EVALS.md`.
+- [ ] Publish the 23 unpublished `limpia-pii-* 0.1.0` country crates before
+      publishing `limpia 0.1.3` (see dependency status above).
 - [ ] Add release notes/tag `v0.1.0`; preserve upstream attribution to Gonzalo
       Fuentes / upstream `limpia` and MIT `LICENSE`.
 - [ ] Verify the CI badge URL in README matches the repository and Actions

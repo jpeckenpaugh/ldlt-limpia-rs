@@ -3,7 +3,48 @@
 Notable changes to `ldlt-limpia-rs`. Format loosely follows Keep a Changelog;
 versions use `0.x` while pre-publication.
 
-## [Unreleased] - 0.1.2
+## [Unreleased] - 0.1.3
+
+### Added
+- New Central/North America and Caribbean PII packs:
+  - `limpia-pii-mx` (Mexico: CURP, RFC incl. generic SAT RFCs, `+52` phones)
+  - `limpia-pii-gt` (Guatemala: DPI/CUI, NIT, `+502` phones)
+  - `limpia-pii-hn` (Honduras: context-gated DNI/RTN, `+504` phones)
+  - `limpia-pii-sv` (El Salvador: checksum DUI/NIT, `+503` phones)
+  - `limpia-pii-ni` (Nicaragua: context-gated CI, RUC, `+505` phones)
+  - `limpia-pii-cr` (Costa Rica: CI, context-gated DIMEX, `+506` phones)
+  - `limpia-pii-pa` (Panama: CI, context-gated RUC, `+507` phones)
+  - `limpia-pii-cu` (Cuba: context-gated CI, `+53` phones)
+  - `limpia-pii-do` (Dominican Republic: checksum CEDULA/RNC, `+1 809/829/849`
+    phones)
+- New Europe/Africa PII packs:
+  - `limpia-pii-es` (Spain: checksum DNI/NIE/CIF, `+34` phones)
+  - `limpia-pii-pt` (Portugal: checksum NIF, context-gated CC, `+351` phones)
+  - `limpia-pii-gq` (Equatorial Guinea: context-gated DNI/NIF, `+240` phones)
+- New Lusophone Africa/Asia PII packs:
+  - `limpia-pii-ao` (Angola: BI, context-gated NIF, `+244` phones)
+  - `limpia-pii-mz` (Mozambique: context-gated BI/NUIT, `+258` phones)
+  - `limpia-pii-gw` (Guinea-Bissau: context-gated BI/NIF, `+245` phones)
+  - `limpia-pii-cv` (Cabo Verde: context-gated BI/CNI, `+238` phones)
+  - `limpia-pii-st` (Sao Tome and Principe: context-gated BI/NIF, `+239` phones)
+  - `limpia-pii-tl` (Timor-Leste: context-gated BI/NIF/TIN, `+670` mobile phones)
+- CLI `--pii-countries` accepts `mx`, `gt`, `hn`, `sv`, `ni`, `cr`, `pa`,
+  `cu`, `do`, `es`, `pt`, `gq`, `ao`, `mz`, `gw`, `cv`, `st`, `tl`; `all` now
+  covers all 28 Spanish/Portuguese-speaking countries.
+- Integration tests for all 18 new packs, 28-country code parsing, a
+  comprehensive 28-country `all` tag/counter/idempotency test, and shared-label
+  ambiguity coverage.
+
+### Changed
+- `limpia` bumped to `0.1.3` (unreleased) and depends on all 18 new country
+  crates (path+version). Default Chile `--pii` behavior and legacy `scrub()`
+  tag order remain byte-identical to upstream Python.
+- Docs updated for all 28 packs, including checksum vs context-gated policy,
+  limitations, overlap examples, and release ordering (23 country packs remain
+  unpublished at `0.1.0`; `cl/br/ar/pe/co 0.1.0` and `limpia 0.1.1` are the
+  published baseline).
+
+## [0.1.2] - 2026-12-14 (unreleased; superseded by 0.1.3)
 
 ### Added
 - New South American PII packs: `limpia-pii-bo` (Bolivia: context-gated CI and

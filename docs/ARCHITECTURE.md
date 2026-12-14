@@ -11,22 +11,17 @@ reproduce its outputs byte-for-byte while improving throughput.
 |---|---|
 | `limpia` | CLI (`run`, `dedup`), streaming JSONL/`.jsonl.gz` I/O, YAML config loader, quality/repetition filters, exact + MinHash dedup, decontamination, pipeline accounting, and PII integration |
 | `limpia-pii-core` | Dependency-free PII engine: phases, match spans, deterministic overlap resolution, `EmailRule`, `Ipv4Rule`, shared scanners/checksum helpers |
-| `limpia-pii-cl` | Chile: RUT (mod-11 check digit), `+56` phones |
-| `limpia-pii-br` | Brazil: CPF, CNPJ, `+55` phones |
-| `limpia-pii-ar` | Argentina: CUIT/CUIL, context-gated DNI, `+54` phones |
-| `limpia-pii-pe` | Peru: RUC, context-gated DNI, `+51` phones |
-| `limpia-pii-co` | Colombia: NIT, context-gated cédula, `+57` phones |
-| `limpia-pii-bo` | Bolivia: context-gated CI/NIT, `+591` phones |
-| `limpia-pii-ec` | Ecuador: checksum cédula, natural-person RUC, `+593` phones |
-| `limpia-pii-py` | Paraguay: context-gated CI, checksum RUC, `+595` phones |
-| `limpia-pii-uy` | Uruguay: context-gated/checksum CI, 12-digit RUT, `+598` phones |
-| `limpia-pii-ve` | Venezuela: `V`/`E` or context-gated CI, checksum RIF, `+58` phones |
+| `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve}` | South America (10): Chile RUT; Brazil CPF/CNPJ; Argentina CUIT/CUIL + context DNI; Peru RUC + context DNI; Colombia NIT + context CC; Bolivia context CI/NIT; Ecuador checksum CEDULA + RUC; Paraguay context CI + checksum RUC; Uruguay context/checksum CI + RUT; Venezuela V/E or context CI + checksum RIF; all with country-code phones |
+| `limpia-pii-{mx,gt,hn,sv,ni,cr,pa,cu,do}` | Central/North America & Caribbean (9): Mexico CURP/RFC; Guatemala DPI/NIT; Honduras context DNI/RTN; El Salvador DUI/NIT; Nicaragua context CI + RUC; Costa Rica CI + context DIMEX; Panama CI + context RUC; Cuba context CI; Dominican Republic CEDULA/RNC; all with country-code phones |
+| `limpia-pii-{es,pt,gq}` | Europe/Africa (3): Spain DNI/NIE/CIF; Portugal NIF + context CC; Equatorial Guinea context DNI/NIF; all with country-code phones |
+| `limpia-pii-{ao,mz,gw,cv,st,tl}` | Lusophone Africa/Asia (6): Angola BI + context NIF; Mozambique context BI/NUIT; Guinea-Bissau, Cabo Verde, Sao Tome and Principe, Timor-Leste context BI/NIF; all with country-code phones |
 
 Dependencies are the published zero-dependency crates
 [numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for
 NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
 (`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
-`path`+`version` and are unpublished. No third-party crates outside this set
+`path`+`version` (five older South American packs are published at `0.1.0`;
+the remaining 23 country packs are in-repo `0.1.0` awaiting release). No third-party crates outside this set
 and no `unsafe` code are used. See [`RELEASING.md`](RELEASING.md) for the
 crates.io publishing order.
 
