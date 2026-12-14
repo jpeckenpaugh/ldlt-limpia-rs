@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 description = "Chilean PII rules (RUT and phone numbers) for limpia"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "chile", "rut", "redaction"]
+categories = ["text-processing"]
 
 [dependencies]
 limpia-pii-core = { path = "../limpia-pii-core" }

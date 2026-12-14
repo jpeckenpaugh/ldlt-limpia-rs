@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 description = "Rust port of limpia: Spanish and Latin American pretraining data curation"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["llm", "pretraining-data", "data-curation", "deduplication", "spanish"]
+categories = ["command-line-utilities", "text-processing"]
 
 [dependencies]
 ldlt-numrust = { path = "../../../ldlt-numrust" }

@@ -1,118 +1,160 @@
 # ldlt-limpia-rs
 
-A performance-oriented, zero-third-party-dependency Rust port of
-[**limpia**](https://github.com/GonzaloFuentes1/limpia) — a small, auditable
-toolkit for pretraining-data curation of Spanish and Latin American web text.
+A zero-third-party-dependency Rust port of
+[**limpia**](https://github.com/GonzaloFuentes1/limpia): quality heuristics,
+exact and MinHash deduplication, benchmark decontamination, modular Latin
+American PII scrubbing, and deterministic streaming JSONL/gzip I/O for Spanish
+and Portuguese web text.
 
-Upstream Python project: **<https://github.com/GonzaloFuentes1/limpia>**
-(author: Gonzalo Fuentes, MIT licensed).
+[![CI](https://github.com/jpeckenpaugh/ldlt-limpia-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/jpeckenpaugh/ldlt-limpia-rs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Rust](https://img.shields.io/badge/rust-2021%20edition-orange.svg)
 
-This repository is the standalone Rust port. It preserves the upstream
-behavior and deterministic outputs where applicable, and adds a modular
-Latin American PII-scrubbing workspace.
+Upstream Python implementation: **[GonzaloFuentes1/limpia](https://github.com/GonzaloFuentes1/limpia)**.
 
-## What it does
+## What it is
 
-- **Quality filters** — Gopher and FineWeb document heuristics with bundled
-  threshold configs (`es`, `pt`, `es-fineweb2`, `pt-fineweb2`), provenance in
-  YAML, and Spanish/Portuguese typographic adaptations.
-- **Deduplication** — exact normalized-text dedup and MinHash LSH
-  near-duplicate removal with NumPy-compatible `SeedSequence`/`PCG64`
-  permutation generation, so Rust results match Python bit-for-bit.
-- **Benchmark decontamination** — hashed word n-gram overlap with `drop` and
-  `flag` modes.
-- **Modular PII scrubbing**:
-  - core engine: `Email`, `IPv4`, phases, deterministic span-overlap resolution
-  - `cl`: Chilean RUT (mod-11 check digit) and `+56` phones
-  - `br`: CPF, CNPJ, and `+55` phones
-  - `ar`: CUIT/CUIL, context-gated DNI, and `+54` phones
-  - `pe`: RUC, context-gated DNI, and `+51` phones
-  - `co`: NIT, context-gated CC, and `+57` phones
-- **Streaming JSONL I/O** — plain `.jsonl` and transparent `.jsonl.gz`
-  (via the local [pacn](https://github.com/jpeckenpaugh/ldlt-pacn) crate),
-  with deterministic gzip headers (`MTIME=0`).
+- **Faithful, faster Rust port.** Gopher and FineWeb quality filters, exact
+  normalized-text dedup, MinHash LSH near-dedup with a `no_std` NumPy
+  `SeedSequence`/`PCG64` port, decontamination, and PII scrubbing — matching
+  upstream Python output and reports byte-for-byte for the default pipeline.
+- **Spanish and Portuguese data curation.** Four bundled threshold configs with
+  auditable YAML provenance (`es`, `pt`, `es-fineweb2`, `pt-fineweb2`) and
+  typographic adaptations for Spanish and Portuguese web text.
+- **Modular LatAm PII packs.** A shared PII engine plus country crates for
+  Chile (`RUT`, `+56`), Brazil (`CPF`, `CNPJ`, `+55`), Argentina
+  (`CUIT`/`CUIL`, context-gated `DNI`, `+54`), Peru (`RUC`, context-gated
+  `DNI`, `+51`), and Colombia (`NIT`, context-gated `CC`, `+57`).
+- **Deterministic streaming I/O.** Plain `.jsonl` and transparent `.jsonl.gz`
+  via the local zero-dependency `pacn` crate, with deterministic gzip headers
+  (`MTIME=0`) and 64 KiB bounded buffers.
+- **Zero third-party crates, no `unsafe`.** Only local path dependencies on
+  `ldlt-numrust` and `ldlt-pacn`; everything else is implemented in the
+  workspace. See [Verification](#benchmarks-and-verification) for measured
+  results.
 
-## Workspace layout
+## Benchmarks and verification
 
-```text
-crates/
-  limpia/            # CLI (`run`, `dedup`), pipeline, filters, dedup, JSONL I/O
-  limpia-pii-core/   # PII engine, phases, overlap resolution, generic rules
-  limpia-pii-cl/     # Chile
-  limpia-pii-br/     # Brazil
-  limpia-pii-ar/     # Argentina
-  limpia-pii-pe/     # Peru
-  limpia-pii-co/     # Colombia
-examples/            # sample corpus and toy benchmark file
+Validated against upstream Python `limpia` on the same 6,009-document Spanish
+corpus (Apple M4 arm64, release build; median of 5 runs). Full methodology,
+commands, hardware details, and historical optimization results are in
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md); correctness and parity evidence are
+in [`docs/EVALS.md`](docs/EVALS.md).
+
+| Workload | Python | Optimized Rust | Speedup |
+|---|---:|---:|---:|
+| `dedup` (threshold 0.8, 128 perms) | 0.657 s — 9,150 docs/s | **0.115 s — 52,300 docs/s** | **5.72×** |
+| `run --lang es --exact-dedup --pii` | 0.938 s — 6,403 docs/s | **0.106 s — 56,718 docs/s** | **8.86×** |
+| `bench_dedup` signature phase | — | **66,458 docs/s** | — |
+| `bench_dedup` total | — | **64,796 docs/s** | — |
+
+Correctness snapshot:
+
+- **166 Rust tests** (`cargo test --workspace`) and **257 Python upstream
+  tests** pass.
+- Output JSONL and report JSON are **byte-identical** to Python for all four
+  configs, decontamination `flag` mode, default pipeline, and MinHash dedup
+  (including RNG-dependent clustering: 3,449/6,009 kept, 55 clusters).
+- `.jsonl.gz` archives are deterministic, valid gzip, and decompress to
+  byte-identical JSONL/reports; compressed bytes differ from Python zlib
+  archives (see [`docs/EVALS.md`](docs/EVALS.md)).
+- Optimization pass vs the first Rust port: `dedup` 1.97× faster, `run` 7.35×
+  faster, signature phase 2.19× faster ([`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)).
+
+Reproduce locally:
+
+```sh
+cargo test --workspace
+cargo build --release --bins
+python3 scripts/gen_eval_corpus.py /tmp/limpia-eval/corpus.jsonl
+target/release/bench_dedup /tmp/limpia-eval/corpus.jsonl
 ```
 
-## Build and test
+## Quick start
+
+Build and test:
 
 ```sh
 cargo test --workspace
 cargo build --release --bins
 ```
 
-Release binaries are written to `target/release/limpia` and
-`target/release/bench_dedup`.
-
-### Local dependency note
-
-This repository currently uses local path dependencies on two sibling
-projects:
-
-- `../../../ldlt-numrust` — `no_std` NumPy-compatible SeedSequence/PCG64 and
-  bounded uint64 sampling
-- `../../../ldlt-pacn` — zero-dependency `no_std` compression toolkit
-
-See [`PLAN.md`](PLAN.md) for the pre-publication plan to make those dependencies
-portable (published crates, pinned git dependencies, or vendoring) before
-pushing to GitHub.
-
-## CLI usage
+One-pass curation with filters, exact dedup, decontamination, PII, and a report:
 
 ```sh
-# One-pass quality filtering, exact dedup, decontamination, PII, report
-target/release/limpia run input.jsonl out.jsonl \
+target/release/limpia run examples/sample_es.jsonl out/clean.jsonl \
   --lang es --exact-dedup --decontam examples/benchmark_es.jsonl \
-  --pii --report report.json
-
-# Transparent gzip input/output
-target/release/limpia run input.jsonl.gz out.jsonl.gz \
-  --lang es --exact-dedup --pii --report report.json
-
-# Two-pass MinHash LSH near-dedup
-target/release/limpia dedup out.jsonl dedup.jsonl \
-  --threshold 0.8 --num-perm 128 --report dedup_report.json
+  --pii --report out/report.json
 ```
 
-PII defaults to Chile (`--pii` alone is byte-identical to upstream Chile
-behavior). Select countries with comma-separated codes or `all`:
+Transparent `.jsonl.gz` input/output:
+
+```sh
+target/release/limpia run input.jsonl.gz out/clean.jsonl.gz \
+  --lang es --exact-dedup --pii --report out/report.json
+```
+
+Two-pass MinHash LSH near-dedup:
+
+```sh
+target/release/limpia dedup out/clean.jsonl out/dedup.jsonl \
+  --threshold 0.8 --num-perm 128 --report out/dedup_report.json
+```
+
+PII defaults to Chile (`--pii` alone matches upstream Chile behavior). Select
+countries with `--pii-countries` (comma-separated `cl`, `br`, `ar`, `pe`, `co`,
+or `all`):
 
 ```sh
 target/release/limpia run input.jsonl out.jsonl --no-quality --pii \
-  --pii-countries all
+  --pii-countries all --report out/report.json
 ```
 
-Valid codes: `cl`, `br`, `ar`, `pe`, `co`.
+## Documentation
 
-## Verification and performance
+| Doc | Contents |
+| --- | --- |
+| [Evals](docs/EVALS.md) | test counts, Python-vs-Rust parity, PII and gzip validation, full design notes |
+| [Benchmarks](docs/BENCHMARKS.md) | throughput methodology, hardware, Python-vs-Rust and optimization tables, reproduction commands |
+| [Architecture](docs/ARCHITECTURE.md) | workspace crates, pipeline data flow, deterministic contracts |
+| [PII](docs/PII.md) | country rule packs, tags, CLI flags, overlap resolution, limitations |
+| [Roadmap](docs/ROADMAP.md) | planned features, performance ideas, community/packaging work |
+| [Releasing](docs/RELEASING.md) | dependency/path strategy, Cargo packaging, CI, pre-publication checklist |
 
-See [`EVALS.md`](EVALS.md) for test counts, Python-vs-Rust parity results,
-throughput measurements, and PII/gzip design notes. Key results on the 6,009-doc
-evaluation corpus:
+## Project layout
 
-- Output/report parity with the Python implementation is byte-identical for
-  the default pipeline, all four configs, and dedup (including RNG-dependent
-  MinHash output).
-- Rust pipeline throughput is roughly 6–9× the Python implementation on the
-  benchmark machine.
+```text
+crates/
+  limpia/            CLI (`run`, `dedup`), pipeline, filters, dedup, JSONL/gzip I/O
+  limpia-pii-core/   PII engine, phases, overlap resolution, email/IP rules
+  limpia-pii-cl/     Chile: RUT, +56 phones
+  limpia-pii-br/     Brazil: CPF, CNPJ, +55 phones
+  limpia-pii-ar/     Argentina: CUIT/CUIL, context-gated DNI, +54 phones
+  limpia-pii-pe/     Peru: RUC, context-gated DNI, +51 phones
+  limpia-pii-co/     Colombia: NIT, context-gated CC, +57 phones
+docs/                evals, benchmarks, architecture, PII, roadmap, releasing
+examples/            sample corpus and toy benchmark file
+scripts/             reproducible eval-corpus generator
+```
 
-## Upstream and attribution
+## Status and limitations
+
+- This repository is prepared locally; nothing is pushed to GitHub yet.
+- Local path dependencies on `../../../ldlt-numrust` and `../../../ldlt-pacn`
+  must be resolved (published crates, pinned git deps, or vendored) before a
+  fresh public clone or CI can build — see [`docs/RELEASING.md`](docs/RELEASING.md).
+- Compressed `.jsonl.gz` bytes differ from Python zlib archives, though
+  decompressed JSONL and reports are byte-identical.
+- Ambiguous unlabelled multi-country PII overlaps are left untouched rather
+  than guessed; selecting one country or adding a context label disambiguates.
+- Names, street addresses, and local phone formats without country codes are
+  out of scope for PII scrubbing.
+
+## Upstream and license
 
 This is an independent Rust port of
-[GonzaloFuentes1/limpia](https://github.com/GonzaloFuentes1/limpia). The
-algorithms, thresholds, configs, and Python reference behavior come from that
-project; see the upstream README and `CITATION.cff` for the original work and
-citations. Both upstream and this port are MIT licensed — see
-[`LICENSE`](LICENSE).
+[GonzaloFuentes1/limpia](https://github.com/GonzaloFuentes1/limpia) by Gonzalo
+Fuentes. The algorithms, thresholds, bundled configs, and Python reference
+behavior come from that project; see the upstream README and `CITATION.cff` for
+the original work and references (Gopher, FineWeb, FineWeb-2, MinHash/LSH, etc.).
+Both upstream and this port are **MIT** licensed — see [`LICENSE`](LICENSE).

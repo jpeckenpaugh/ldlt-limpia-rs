@@ -3,6 +3,11 @@ name = "limpia-pii-ar"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+description = "Argentine PII rules (CUIT/CUIL, DNI and phone numbers) for limpia"
+keywords = ["pii", "argentina", "cuit", "cuil", "dni", "redaction"]
+categories = ["text-processing"]
 
 [dependencies]
 limpia-pii-core = { path = "../limpia-pii-core" }

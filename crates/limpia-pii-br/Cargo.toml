@@ -3,6 +3,11 @@ name = "limpia-pii-br"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+description = "Brazilian PII rules (CPF, CNPJ and phone numbers) for limpia"
+keywords = ["pii", "brazil", "cpf", "cnpj", "redaction"]
+categories = ["text-processing"]
 
 [dependencies]
 limpia-pii-core = { path = "../limpia-pii-core" }

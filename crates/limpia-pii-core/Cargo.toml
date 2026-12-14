@@ -4,5 +4,9 @@ version = "0.1.0"
 edition = "2021"
 description = "Reusable, dependency-free PII scrubbing engine and rule API for limpia"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "redaction", "text-processing", "privacy"]
+categories = ["text-processing"]
 
 [dependencies]

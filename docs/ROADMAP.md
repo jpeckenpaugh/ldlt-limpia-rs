@@ -1,0 +1,50 @@
+# Roadmap
+
+Future work and strategic notes for `ldlt-limpia-rs`. For the pre-publication
+mechanics (dependency strategy, Cargo packaging, CI), see
+[`RELEASING.md`](RELEASING.md).
+
+## Near term
+
+- Resolve the local path dependency strategy for `ldlt-numrust` and `pacn`
+  (see [`RELEASING.md`](RELEASING.md)).
+- Add a pinned CI job that checks parity against upstream Python `limpia` at a
+  committed revision, in addition to the Rust workspace tests.
+- Keep the benchmark report reproducible: regenerate the seeded corpus with
+  `scripts/gen_eval_corpus.py` and refresh
+  [`BENCHMARKS.md`](BENCHMARKS.md) when performance-sensitive code changes.
+- Add `CHANGELOG.md` entries for each release and tag `v0.1.0` after the
+  dependency decision.
+
+## PII expansion
+
+- Add further Latin American country packs following the
+  `limpia-pii-core`/`limpia-pii-cl` pattern.
+- Consider optional local-format phone rules behind explicit flags with strong
+  context requirements (country-code-prefixed rules stay the default for
+  precision).
+- Improve context matching for labels separated by intervening text if needed,
+  without weakening the precision-first ambiguity policy.
+- Consider a config file/API for per-country rule toggles and sensitivity
+  presets.
+
+## I/O and performance
+
+- Consider streaming JSONL record parsing for gzip input; gzip decoding is
+  already incremental with bounded 64 KiB buffers, but `read_jsonl` currently
+  returns `Vec<Document>` to mirror the Python API.
+- Continue profiling MinHash signature computation (normalization and BLAKE2b
+  dominate the optimized path) if further throughput matters; any change must
+  preserve bit-for-bit NumPy RNG/hash parity.
+- Explore a combined multi-size n-gram repetition pass for the filters.
+- Avoid cloning into intermediate `JsonValue` trees on the JSONL write path
+  while preserving metadata key-replacement semantics.
+
+## Packaging and community
+
+- Publish workspace crates to crates.io/docs.rs once dependency strategy is
+  settled.
+- Include upstream attribution and citation links in the repository README and
+  release notes.
+- Keep `README.md` headline benchmark and test numbers in sync with
+  `docs/BENCHMARKS.md` and `docs/EVALS.md`.

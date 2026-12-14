@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 description = "Peruvian PII rules (RUC, DNI and phone numbers) for limpia"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "peru", "ruc", "dni", "redaction"]
+categories = ["text-processing"]
 
 [dependencies]
 limpia-pii-core = { path = "../limpia-pii-core" }

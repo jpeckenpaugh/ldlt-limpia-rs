@@ -2,8 +2,12 @@
 name = "limpia-pii-co"
 version = "0.1.0"
 edition = "2021"
-description = "Colombian PII rules (NIT, cédula, and phone numbers) for limpia"
+description = "Colombian PII rules (NIT, cédula and phone numbers) for limpia"
 license = "MIT"
+repository = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+homepage = "https://github.com/jpeckenpaugh/ldlt-limpia-rs"
+keywords = ["pii", "colombia", "nit", "cedula", "redaction"]
+categories = ["text-processing"]
 
 [dependencies]
 limpia-pii-core = { path = "../limpia-pii-core" }
