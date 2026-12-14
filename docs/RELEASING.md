@@ -79,8 +79,10 @@ cargo package -p limpia-pii-core --allow-dirty
 
 ## Documentation layout
 
-- `README.md` — landing page (overview, quick start, benchmark/eval summary,
-  documentation links, layout, license/attribution).
+- `README.md` — concise landing page (overview, quick start, benchmark/eval
+  snapshot, documentation links, layout summary, status, license/attribution).
+- `docs/USAGE.md` — full CLI reference, PII country selection, gzip behavior,
+  report format, and `limpia_version` parity note.
 - `docs/EVALS.md` — correctness/parity evidence and test results.
 - `docs/BENCHMARKS.md` — performance methodology, tables, commands.
 - `docs/ARCHITECTURE.md` — crates, pipeline, deterministic contracts.
@@ -111,13 +113,16 @@ workflow.
 - [x] Use published `numrust 0.1.0` / `pacn 0.1.0` in manifests; publish `limpia 0.1.1`; yank old `ldlt-numrust 0.1.0` and `limpia 0.1.0`.
 - [x] Add `version` requirements to internal path dependencies.
 - [x] Dry-run package `limpia-pii-core` successfully.
-- [x] Publish `limpia-pii-core`, then country packs, then `limpia` (`0.1.0`).
-- [ ] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps`.
-- [ ] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
-      `docs/EVALS.md`.
+- [x] Published baseline on crates.io: `limpia-pii-core 0.1.0`,
+      `limpia-pii-{cl,br,ar,pe,co} 0.1.0`, and `limpia 0.1.1` (with
+      `numrust 0.1.0` and `pacn 0.1.0`).
+- [x] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps` (CI
+      green on `main`).
+- [x] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
+      `docs/EVALS.md` after the docs sync.
 - [ ] Publish the 23 unpublished `limpia-pii-* 0.1.0` country crates before
       publishing `limpia 0.1.3` (see dependency status above).
-- [ ] Add release notes/tag `v0.1.0`; preserve upstream attribution to Gonzalo
-      Fuentes / upstream `limpia` and MIT `LICENSE`.
-- [ ] Verify the CI badge URL in README matches the repository and Actions
+- [ ] Tag the GitHub release after publishing `limpia 0.1.3`; preserve upstream
+      attribution to Gonzalo Fuentes / upstream `limpia` and MIT `LICENSE`.
+- [x] Verify the CI badge URL in README matches the repository and Actions
       pass.

@@ -58,7 +58,7 @@ target/release/bench_dedup /tmp/limpia-eval/corpus.jsonl
 |---|---|
 | Python `.venv/bin/pytest` | 257 passed, 0 failed (2.74 s) |
 | Rust `cargo test --workspace` | 404 tests passed, 0 failed: 79 `limpia` unit + 304 PII-crate unit (20 core + 284 across 28 country packs) + 4 CLI parity + 16 PII-country + 1 doc-test (details below) |
-| Rust `cargo build --release --bins` | succeeded (only local path dependencies) |
+| Rust `cargo build --release --bins` | succeeded (`numrust 0.1.0` and `pacn 0.1.0` from crates.io; workspace PII crates via path) |
 
 ## CLI parity findings
 
@@ -237,7 +237,7 @@ The Rust port is now a Cargo workspace at the repository root with these crates:
 | `limpia-pii-pe` | Peru pack | RUC (`RUC`), context-gated DNI (`DNI`), +51 phones (`PHONE`) |
 | `limpia-pii-co` | Colombia pack | NIT (`NIT`), context-gated cédula (`CC`), +57 phones (`PHONE`) |
 
-All crates use only local path dependencies (no external crates, no `unsafe`).
+At this phase the crates used only local path dependencies (no external crates, no `unsafe`); `numrust` and `pacn` were later published to crates.io and are now consumed by version.
 Country packs are registered in requested order between generic email and IPv4;
 the core `Scrubber` stably sorts by phase, so effective order is
 email -> national IDs (country order) -> phones (country order) -> IPv4.
@@ -377,7 +377,7 @@ left untouched in `--pii-countries all`, but is still scrubbed as `<RUC>` in
   `<CUIL>`), DNI overlaps counted once (`DNI` 2 across AR + PE), and repeated
   runs produce byte-identical output/report.
 
-## Streaming `.jsonl.gz` support (via local `pacn`)
+## Streaming `.jsonl.gz` support (via `pacn`)
 
 `read_jsonl` and `write_jsonl` transparently support paths ending in `.gz`. The
 implementation uses the local zero-dependency, `no_std`, `forbid(unsafe_code)`

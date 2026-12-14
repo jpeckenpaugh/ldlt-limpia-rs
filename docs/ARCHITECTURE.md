@@ -5,6 +5,17 @@ of the upstream Python project
 [`GonzaloFuentes1/limpia`](https://github.com/GonzaloFuentes1/limpia), aiming to
 reproduce its outputs byte-for-byte while improving throughput.
 
+## Repository layout
+
+```text
+crates/limpia/          CLI (`run`, `dedup`), pipeline, filters, dedup, JSONL/gzip I/O
+crates/limpia-pii-core/ PII engine, phases, overlap resolution, email/IP rules
+crates/limpia-pii-*/    28 country PII packs (see PII.md for the full matrix)
+docs/                   usage, evals, benchmarks, architecture, PII, roadmap, releasing
+examples/               sample corpus and toy benchmark file
+scripts/                reproducible eval-corpus generator
+```
+
 ## Workspace crates
 
 | Crate | Responsibility |
@@ -22,8 +33,7 @@ NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
 (`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
 `path`+`version` (five older South American packs are published at `0.1.0`;
 the remaining 23 country packs are in-repo `0.1.0` awaiting release). No third-party crates outside this set
-and no `unsafe` code are used. See [`RELEASING.md`](RELEASING.md) for the
-crates.io publishing order.
+and no `unsafe` code are used. See [`RELEASING.md`](RELEASING.md) for the crates.io publishing order and [`USAGE.md`](USAGE.md) for CLI usage.
 
 ## Data flow
 

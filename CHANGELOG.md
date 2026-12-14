@@ -43,6 +43,10 @@ versions use `0.x` while pre-publication.
   limitations, overlap examples, and release ordering (23 country packs remain
   unpublished at `0.1.0`; `cl/br/ar/pe/co 0.1.0` and `limpia 0.1.1` are the
   published baseline).
+- Documentation pass: slimmed `README.md` into a concise landing page, added
+  `docs/USAGE.md` (full CLI/PII/gzip/report reference), and synchronized
+  architecture, PII, evals, roadmap, benchmarks, and releasing docs with the
+  current 28-pack/release state.
 
 ## [0.1.2] - 2026-12-14 (unreleased; superseded by 0.1.3)
 

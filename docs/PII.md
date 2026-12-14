@@ -59,7 +59,7 @@ semantics. Emitted tags across the workspace are `EMAIL`, `IP`, `PHONE` plus
   - Different-tag overlaps prefer the rule whose context label appears directly
     before the span; if still ambiguous, the span is left unchanged
     (precision-first).
-- Replacement tags are `<<TAG>>`-style strings such as `<RUT>`; counters are
+- Replacement tags are `<TAG>`-style strings such as `<RUT>`; counters are
   reported per tag with deterministic sorting.
 
 ## CLI

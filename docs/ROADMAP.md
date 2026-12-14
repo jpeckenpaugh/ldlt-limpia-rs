@@ -6,15 +6,15 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Near term
 
-- Tag `v0.1.0` in GitHub now that the workspace and `numrust` crates are
-  published on crates.io.
+- Publish the 23 remaining country PII crates (`0.1.0`) and `limpia 0.1.3`
+  in dependency order (`limpia-pii-core` is already published); see
+  [`RELEASING.md`](RELEASING.md) for the full release sequence.
+- Tag the GitHub release after `limpia 0.1.3` is published.
 - Add a pinned CI job that checks parity against upstream Python `limpia` at a
   committed revision, in addition to the Rust workspace tests.
 - Keep the benchmark report reproducible: regenerate the seeded corpus with
   `scripts/gen_eval_corpus.py` and refresh
   [`BENCHMARKS.md`](BENCHMARKS.md) when performance-sensitive code changes.
-- Add `CHANGELOG.md` entries for each release and tag `v0.1.0` after the
-  dependency decision.
 
 ## PII expansion
 
@@ -55,9 +55,12 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Packaging and community
 
-- Publish workspace crates to crates.io/docs.rs once dependency strategy is
-  settled.
-- Include upstream attribution and citation links in the repository README and
+- Publish the remaining 23 country packs and `limpia 0.1.3` to crates.io/docs.rs
+  (dependency strategy is settled: `numrust 0.1.0` and `pacn 0.1.0` are
+  published).
+- Keep upstream attribution and citation links in the repository README and
   release notes.
-- Keep `README.md` headline benchmark and test numbers in sync with
-  `docs/BENCHMARKS.md` and `docs/EVALS.md`.
+- Keep the README concise and landing-page oriented; move detailed usage,
+  benchmarks, and release history to `docs/`.
+- Keep `README.md` headline benchmark/test numbers and release status in sync
+  with `docs/BENCHMARKS.md`, `docs/EVALS.md`, and `docs/RELEASING.md`.
