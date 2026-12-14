@@ -3,22 +3,16 @@
 version = 4
 
 [[package]]
-name = "ldlt-numrust"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b49e65b3c37060e402ef21067a6c86f63df70efe72050469219e386fb155847"
-
-[[package]]
 name = "limpia"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
- "ldlt-numrust",
  "limpia-pii-ar",
  "limpia-pii-br",
  "limpia-pii-cl",
  "limpia-pii-co",
  "limpia-pii-core",
  "limpia-pii-pe",
+ "numrust",
  "pacn",
 ]
 
@@ -60,6 +54,12 @@ version = "0.1.0"
 dependencies = [
  "limpia-pii-core",
 ]
+
+[[package]]
+name = "numrust"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d53189807977b38703d8d73d81d774326f79f151ccb9d40ee926209210351cf"
 
 [[package]]
 name = "pacn"

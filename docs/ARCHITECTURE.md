@@ -18,7 +18,7 @@ reproduce its outputs byte-for-byte while improving throughput.
 | `limpia-pii-co` | Colombia: NIT, context-gated cédula, `+57` phones |
 
 Dependencies are the published zero-dependency crates
-[ldlt-numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for
+[numrust](https://github.com/jpeckenpaugh/numrust) (`0.1.0`) for
 NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
 (`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
 `path`+`version` and are unpublished. No third-party crates outside this set
@@ -49,7 +49,7 @@ sorted reasons and counters, and no timestamps.
 `limpia dedup` performs two passes over the input: compute MinHash signatures
 from word 5-gram shingles, choose LSH `(bands, rows)` from the threshold, cluster
 with union-find (smallest index root wins), then write representatives. The
-permutation RNG is the `ldlt-numrust` `SeedSequence`/`PCG64` port with NumPy's
+permutation RNG is the `numrust` `SeedSequence`/`PCG64` port with NumPy's
 `uint64` bounded-integer path, making signatures and cluster decisions
 bit-identical to Python.
 

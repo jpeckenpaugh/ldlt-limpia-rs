@@ -8,25 +8,20 @@ checklist for `ldlt-limpia-rs`.
 External dependencies are resolved and published on crates.io:
 
 ```toml
-ldlt-numrust = "0.1.0"
+numrust = "0.1.0"
 pacn = "0.1.0"
 ```
 
-- `ldlt-numrust` — <https://github.com/jpeckenpaugh/ldlt-numrust> /
-  <https://crates.io/crates/ldlt-numrust> (published 0.1.0)
+- `numrust` — <https://github.com/jpeckenpaugh/numrust> /
+  <https://crates.io/crates/numrust> (published 0.1.0)
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
 
-All workspace crates are published at `0.1.0` on crates.io (in dependency
-order):
-
-1. `limpia-pii-core`
-2. `limpia-pii-cl`, `limpia-pii-br`, `limpia-pii-ar`, `limpia-pii-pe`,
-   `limpia-pii-co`
-3. `limpia`
-
-They remain declared with both `path` (for local workspace builds) and
-`version = "0.1.0"` (for packaging).
+All workspace crates are published on crates.io: `limpia 0.1.1`
+(updated to depend on `numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and
+`limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The old `ldlt-numrust 0.1.0` and
+`limpia 0.1.0` releases are yanked in favor of the renamed/re-published
+versions.
 
 ## Dry-run status
 
@@ -77,7 +72,7 @@ crates.io/docs.rs after publishing).
 Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
 
 `.github/workflows/ci.yml` runs format check, workspace tests, release build,
-and documentation build. Because `ldlt-numrust` and `pacn` are now fetched from
+and documentation build. Because `numrust` and `pacn` are now fetched from
 crates.io, a fresh GitHub checkout resolves those dependencies normally; only
 the workspace PII crates remain local path members. Any optional Python parity
 job should check out upstream Python `limpia` at a pinned commit in its own
@@ -86,8 +81,8 @@ workflow.
 ## Pre-release checklist
 
 - [x] Push source to GitHub (`jpeckenpaugh/ldlt-limpia-rs`).
-- [x] Publish `ldlt-numrust 0.1.0` to GitHub and crates.io.
-- [x] Use published `ldlt-numrust 0.1.0` / `pacn 0.1.0` in manifests.
+- [x] Publish `numrust 0.1.0` to GitHub and crates.io (renamed from `ldlt-numrust`).
+- [x] Use published `numrust 0.1.0` / `pacn 0.1.0` in manifests; publish `limpia 0.1.1`; yank old `ldlt-numrust 0.1.0` and `limpia 0.1.0`.
 - [x] Add `version` requirements to internal path dependencies.
 - [x] Dry-run package `limpia-pii-core` successfully.
 - [x] Publish `limpia-pii-core`, then country packs, then `limpia` (`0.1.0`).

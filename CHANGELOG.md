@@ -3,14 +3,20 @@
 Notable changes to `ldlt-limpia-rs`. Format loosely follows Keep a Changelog;
 versions use `0.x` while pre-publication.
 
-## [0.1.0] - unreleased (local)
+## [0.1.1] - 2026-12-14
+
+### Changed
+- Depend on `numrust 0.1.0` (renamed from `ldlt-numrust`; old crate yanked).
+- Updated imports, docs, and repository links to `jpeckenpaugh/numrust`.
+
+## [0.1.0] - 2026-12-14
 
 ### Added
 - Standalone Cargo workspace porting upstream Python `limpia`:
   - Gopher/FineWeb quality filters with bundled YAML configs (`es`, `pt`,
     `es-fineweb2`, `pt-fineweb2`).
   - Exact normalized-text dedup and MinHash LSH near-dedup with NumPy-compatible
-    RNG parity via local `ldlt-numrust`.
+    RNG parity via local `numrust`.
   - Hashed n-gram benchmark decontamination (drop/flag).
   - Modular PII engine `limpia-pii-core` and country packs `limpia-pii-cl`,
     `limpia-pii-br`, `limpia-pii-ar`, `limpia-pii-pe`, `limpia-pii-co`.
@@ -22,5 +28,5 @@ versions use `0.x` while pre-publication.
 
 ### Notes
 - Published to GitHub at <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
-- Published on crates.io at `0.1.0`: `ldlt-numrust`, `pacn`, `limpia`,
+- Published on crates.io at `0.1.0`: `numrust`, `pacn`, `limpia`,
   `limpia-pii-core`, and `limpia-pii-{cl,br,ar,pe,co}`.

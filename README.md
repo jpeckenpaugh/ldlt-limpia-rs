@@ -31,7 +31,7 @@ Upstream Python implementation: **[GonzaloFuentes1/limpia](https://github.com/Go
   via the published zero-dependency `pacn` crate, with deterministic gzip headers
   (`MTIME=0`) and 64 KiB bounded buffers.
 - **Zero third-party crates, no `unsafe`.** External dependencies are the
-  published zero-dependency crates `ldlt-numrust` (0.1.0) and `pacn` (0.1.0);
+  published zero-dependency crates `numrust` (0.1.0) and `pacn` (0.1.0);
   the LatAm PII crates are workspace members. See
   [Verification](#benchmarks-and-verification) for measured results.
 

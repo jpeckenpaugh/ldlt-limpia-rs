@@ -1,6 +1,6 @@
 [package]
 name = "limpia"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Rust port of limpia: Spanish and Latin American pretraining data curation"
 license = "MIT"
@@ -10,7 +10,7 @@ keywords = ["llm", "pretraining-data", "data-curation", "deduplication", "spanis
 categories = ["command-line-utilities", "text-processing"]
 
 [dependencies]
-ldlt-numrust = "0.1.0"
+numrust = "0.1.0"
 pacn = "0.1.0"
 limpia-pii-core = { version = "0.1.0", path = "../limpia-pii-core" }
 limpia-pii-cl = { version = "0.1.0", path = "../limpia-pii-cl" }

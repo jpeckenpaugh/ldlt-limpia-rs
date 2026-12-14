@@ -12,7 +12,7 @@
 //! `b in [0, PRIME)`. The arithmetic fits exactly in `u64` because
 //! `a * h + b < 2**62 + 2**31 < 2**63`.
 //!
-//! The generator of `(a, b)` uses the `ldlt-numrust` port of NumPy's
+//! The generator of `(a, b)` uses the `numrust` port of NumPy's
 //! `SeedSequence`/`PCG64` and its `uint64` bounded-integer path, mirroring
 //! Python's `default_rng(seed).integers(..., dtype=np.uint64)`. Signatures
 //! are therefore bit-for-bit identical to Python's for the same seed.
@@ -173,7 +173,7 @@ impl MinHasher {
         // NumPy: rng = np.random.default_rng(seed)
         //        a = rng.integers(1, PRIME, size=num_perm, dtype=np.uint64)
         //        b = rng.integers(0, PRIME, size=num_perm, dtype=np.uint64)
-        let mut rng = ldlt_numrust::PCG64::new(seed);
+        let mut rng = numrust::PCG64::new(seed);
         let mut a = vec![0u64; num_perm];
         let mut b = vec![0u64; num_perm];
         rng.integers_u64(1, PRIME as u128, &mut a, false)

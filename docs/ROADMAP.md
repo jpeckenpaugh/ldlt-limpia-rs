@@ -6,7 +6,7 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Near term
 
-- Tag `v0.1.0` in GitHub now that the workspace and `ldlt-numrust` crates are
+- Tag `v0.1.0` in GitHub now that the workspace and `numrust` crates are
   published on crates.io.
 - Add a pinned CI job that checks parity against upstream Python `limpia` at a
   committed revision, in addition to the Rust workspace tests.
