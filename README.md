@@ -8,6 +8,8 @@ and Portuguese web text.
 
 [![CI](https://github.com/jpeckenpaugh/ldlt-limpia-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/jpeckenpaugh/ldlt-limpia-rs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![crates.io](https://img.shields.io/crates/v/limpia.svg)](https://crates.io/crates/limpia)
+[![docs.rs](https://img.shields.io/docsrs/limpia)](https://docs.rs/limpia)
 ![Rust](https://img.shields.io/badge/rust-2021%20edition-orange.svg)
 
 Upstream Python implementation: **[GonzaloFuentes1/limpia](https://github.com/GonzaloFuentes1/limpia)**.
@@ -139,11 +141,10 @@ scripts/             reproducible eval-corpus generator
 
 ## Status and limitations
 
-- Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>. External
-  dependencies `ldlt-numrust` and `pacn` are published on crates.io; the
-  workspace PII crates are still `path`+`version` dependencies and must be
-  published in order before publishing `limpia` (see
-  [`docs/RELEASING.md`](docs/RELEASING.md)).
+- Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>. All workspace
+  crates are published on crates.io at `0.1.0`: `limpia`, `limpia-pii-core`,
+  and `limpia-pii-{cl,br,ar,pe,co}`. Install the CLI with
+  `cargo install limpia`.
 - Compressed `.jsonl.gz` bytes differ from Python zlib archives, though
   decompressed JSONL and reports are byte-identical.
 - Ambiguous unlabelled multi-country PII overlaps are left untouched rather

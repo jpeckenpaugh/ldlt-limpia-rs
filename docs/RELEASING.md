@@ -17,32 +17,23 @@ pacn = "0.1.0"
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
 
-The `limpia-pii-*` workspace crates are still unpublished and declared with
-both `path` (for local workspace builds) and `version = "0.1.0"` (for
-packaging). They must be published in dependency order before `limpia` itself
-can be packaged or published:
+All workspace crates are published at `0.1.0` on crates.io (in dependency
+order):
 
 1. `limpia-pii-core`
 2. `limpia-pii-cl`, `limpia-pii-br`, `limpia-pii-ar`, `limpia-pii-pe`,
    `limpia-pii-co`
 3. `limpia`
 
-All crate names (`limpia`, `limpia-pii-*`) are currently unregistered on
-crates.io.
+They remain declared with both `path` (for local workspace builds) and
+`version = "0.1.0"` (for packaging).
 
 ## Dry-run status
 
-- `cargo publish -p limpia-pii-core --dry-run` ✅ packages, verifies, and
-  uploads to the dry-run stage successfully.
-- `cargo publish -p <country pack> --dry-run` and
-  `cargo publish -p limpia --dry-run` ❌ currently fail with
-  `no matching package named limpia-pii-core/limpia-pii-ar found` because Cargo
-  resolves published dependencies against the crates.io index; Cargo has no
-  way to dry-run a dependent crate against an unpublished local sibling.
-- To dry-run the dependent crates, first actually publish
-  `limpia-pii-core`, then publish the country packs (or publish them in order
-  with checked dry runs where possible), then run `cargo publish -p limpia
-  --dry-run`.
+- `cargo publish -p limpia-pii-core --dry-run` passed before publication.
+- Dependent crates could not be dry-run against unpublished local siblings;
+they were published in dependency order after prerequisites became available
+on crates.io. All packages now pass the verification step during `cargo publish`.
 
 Sample package-only check (after manifests have versions):
 
@@ -99,8 +90,7 @@ workflow.
 - [x] Use published `ldlt-numrust 0.1.0` / `pacn 0.1.0` in manifests.
 - [x] Add `version` requirements to internal path dependencies.
 - [x] Dry-run package `limpia-pii-core` successfully.
-- [ ] Publish `limpia-pii-core`, then country packs, then `limpia` (or dry-run
-      each dependent immediately after publishing its prerequisites).
+- [x] Publish `limpia-pii-core`, then country packs, then `limpia` (`0.1.0`).
 - [ ] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps`.
 - [ ] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
       `docs/EVALS.md`.

@@ -6,9 +6,8 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Near term
 
-- Publish the remaining workspace PII crates to crates.io in dependency
-  order (`limpia-pii-core` → country packs → `limpia`); external dependencies
-  `ldlt-numrust` and `pacn` are already published.
+- Tag `v0.1.0` in GitHub now that the workspace and `ldlt-numrust` crates are
+  published on crates.io.
 - Add a pinned CI job that checks parity against upstream Python `limpia` at a
   committed revision, in addition to the Rust workspace tests.
 - Keep the benchmark report reproducible: regenerate the seeded corpus with

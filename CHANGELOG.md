@@ -22,6 +22,5 @@ versions use `0.x` while pre-publication.
 
 ### Notes
 - Published to GitHub at <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
-- External dependencies `ldlt-numrust 0.1.0` and `pacn 0.1.0` are on
-  crates.io; workspace PII crates remain path+version dependencies pending
-  crates.io publication in order.
+- Published on crates.io at `0.1.0`: `ldlt-numrust`, `pacn`, `limpia`,
+  `limpia-pii-core`, and `limpia-pii-{cl,br,ar,pe,co}`.
