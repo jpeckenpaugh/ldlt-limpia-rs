@@ -4,14 +4,19 @@ version = 4
 
 [[package]]
 name = "limpia"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "limpia-pii-ar",
+ "limpia-pii-bo",
  "limpia-pii-br",
  "limpia-pii-cl",
  "limpia-pii-co",
  "limpia-pii-core",
+ "limpia-pii-ec",
  "limpia-pii-pe",
+ "limpia-pii-py",
+ "limpia-pii-uy",
+ "limpia-pii-ve",
  "numrust",
  "pacn",
 ]

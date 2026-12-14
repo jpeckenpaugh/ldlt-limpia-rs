@@ -1,6 +1,6 @@
 [package]
 name = "limpia"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Rust port of limpia: Spanish and Latin American pretraining data curation"
 license = "MIT"
@@ -18,3 +18,8 @@ limpia-pii-br = { version = "0.1.0", path = "../limpia-pii-br" }
 limpia-pii-ar = { version = "0.1.0", path = "../limpia-pii-ar" }
 limpia-pii-pe = { version = "0.1.0", path = "../limpia-pii-pe" }
 limpia-pii-co = { version = "0.1.0", path = "../limpia-pii-co" }
+limpia-pii-bo = { version = "0.1.0", path = "../limpia-pii-bo" }
+limpia-pii-ec = { version = "0.1.0", path = "../limpia-pii-ec" }
+limpia-pii-py = { version = "0.1.0", path = "../limpia-pii-py" }
+limpia-pii-uy = { version = "0.1.0", path = "../limpia-pii-uy" }
+limpia-pii-ve = { version = "0.1.0", path = "../limpia-pii-ve" }

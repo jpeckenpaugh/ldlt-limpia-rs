@@ -188,6 +188,36 @@ fn each_country_pack_via_cli() {
                 ("IP", 1),
             ],
         ),
+        (
+            "bo",
+            "Cliente: CI 12.345.678, Cédula 1.234.567, NIT 1234567890, tel +591 7 123 4567 y fijo (+591) 2 234 5678; sin etiqueta 12345678 y 12.345.678.",
+            "Cliente: CI <CI>, Cédula <CI>, NIT <NIT>, tel <PHONE> y fijo <PHONE>; sin etiqueta 12345678 y 12.345.678.",
+            &[("CI", 2), ("NIT", 1), ("PHONE", 2)],
+        ),
+        (
+            "ec",
+            "Cliente: Cédula: 1710034065, RUC: 1710034065001, cel +593 99 123 4567 y fijo (+593) 2 234 5678; inválida 1710034064.",
+            "Cliente: Cédula: <CEDULA>, RUC: <RUC>, cel <PHONE> y fijo <PHONE>; inválida 1710034064.",
+            &[("CEDULA", 1), ("RUC", 1), ("PHONE", 2)],
+        ),
+        (
+            "py",
+            "Cliente: CI 12.345.678, RUC 80012345-0, tel +595 981 123 456; sin etiqueta 12.345.678 y folio 80012345-1.",
+            "Cliente: CI <CI>, RUC <RUC>, tel <PHONE>; sin etiqueta 12.345.678 y folio 80012345-1.",
+            &[("CI", 1), ("RUC", 1), ("PHONE", 1)],
+        ),
+        (
+            "uy",
+            "Cliente: CI 1.234.567-2, RUT 21-100342-001-7, cel +598 99 123 456 y fijo (+598) 2 123 4567; inválido 1.234.567-3 y sin etiqueta 12345672.",
+            "Cliente: CI <CI>, RUT <RUT>, cel <PHONE> y fijo <PHONE>; inválido 1.234.567-3 y sin etiqueta 12345672.",
+            &[("CI", 1), ("RUT", 1), ("PHONE", 2)],
+        ),
+        (
+            "ve",
+            "Cliente: Cédula V-12.345.678, E-9.876.543, RIF J-07013380-5, cel +58 412 123 4567 y fijo (+58) 212 123 4567; inválido J-30468971-4.",
+            "Cliente: Cédula <CI>, <CI>, RIF <RIF>, cel <PHONE> y fijo <PHONE>; inválido J-30468971-4.",
+            &[("CI", 2), ("RIF", 1), ("PHONE", 2)],
+        ),
     ];
     for (code, input, expected, counters) in cases {
         let cli = run_pii_case(code, Some(code), &[("doc", input)]);
@@ -451,9 +481,138 @@ fn scrubbing_is_idempotent_for_multi_country() {
     assert!(pii.get("counters").unwrap().as_object().unwrap().is_empty());
 }
 
-fn all_zero_counters() -> [(&'static str, i64); 12] {
+#[test]
+fn south_america_all_mode_tags_and_counters() {
+    let input = concat!(
+        "a@multi.com ",
+        "cl RUT 12.345.678-5 ",
+        "br CPF 529.982.247-25 CNPJ 12.345.678/0001-95 ",
+        "ar CUIT 30-12345678-1 CUIL 20-12345678-6 DNI 12.345.678 ",
+        "pe RUC 20100070970 DNI 12345678 ",
+        "co NIT 900.123.456-8 CC 1.020.304.050 ",
+        "bo CI 12.345.678 NIT 1234567890 ",
+        "ec 1710034065 RUC 1710034065001 ",
+        "py CI 12.345.678 RUC 80012345-0 ",
+        "uy CI 1.234.567-2 RUT 21-100342-001-7 ",
+        "ve Cédula V-12.345.678 RIF J-07013380-5 ",
+        "phones +56 9 8765 4321 +55 11 91234-5678 +54 9 11 1234 5678 ",
+        "+51 9 8765 4321 +57 300 123 4567 +591 7 123 4567 ",
+        "+593 99 123 4567 +595 981 123 456 +598 99 123 456 +58 412 123 4567 ",
+        "ip 192.168.0.1"
+    );
+    let expected = concat!(
+        "<EMAIL> ",
+        "cl RUT <RUT> ",
+        "br CPF <CPF> CNPJ <CNPJ> ",
+        "ar CUIT <CUIT> CUIL <CUIL> DNI <DNI> ",
+        "pe RUC <RUC> DNI <DNI> ",
+        "co NIT <NIT> CC <CC> ",
+        "bo CI <CI> NIT <NIT> ",
+        "ec <CEDULA> RUC <RUC> ",
+        "py CI <CI> RUC <RUC> ",
+        "uy CI <CI> RUT <RUT> ",
+        "ve Cédula <CI> RIF <RIF> ",
+        "phones <PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> ",
+        "<PHONE> <PHONE> <PHONE> <PHONE> ",
+        "ip <IP>"
+    );
+    let cli = run_pii_case("south-america-all", Some("all"), &[("doc", input)]);
+    assert_eq!(cli.code, 0, "stderr={}", cli.stderr);
+    assert_eq!(cli.texts, vec![expected.to_string()]);
+    assert_counters(
+        &cli,
+        &[
+            ("EMAIL", 1),
+            ("RUT", 2),
+            ("CPF", 1),
+            ("CNPJ", 1),
+            ("CUIT", 1),
+            ("CUIL", 1),
+            ("DNI", 2),
+            ("RUC", 3),
+            ("NIT", 2),
+            ("CC", 1),
+            ("CI", 4),
+            ("CEDULA", 1),
+            ("RIF", 1),
+            ("PHONE", 10),
+            ("IP", 1),
+        ],
+    );
+
+    let explicit = run_pii_case(
+        "south-america-explicit",
+        Some("cl,br,ar,pe,co,bo,ec,py,uy,ve"),
+        &[("doc", input)],
+    );
+    assert_eq!(explicit.code, 0, "stderr={}", explicit.stderr);
+    assert_eq!(explicit.texts, cli.texts);
+    assert_eq!(
+        explicit.report.get("steps"),
+        cli.report.get("steps"),
+        "all and explicit 10-country lists must match"
+    );
+
+    // A labelled "Cédula 1710034065" overlaps both Ecuador's CEDULA and
+    // Colombia's context-gated CC rule; in all-mode it is left untouched
+    // rather than mislabeled as CC.
+    let ambiguous = run_pii_case(
+        "ec-co-ambiguous",
+        Some("all"),
+        &[("doc", "Cédula 1710034065.")],
+    );
+    assert_eq!(ambiguous.code, 0, "stderr={}", ambiguous.stderr);
+    assert_eq!(ambiguous.texts, vec!["Cédula 1710034065.".to_string()]);
+    assert_counters(&ambiguous, &with_counters(&[]));
+
+    // Idempotent: re-running on already-scrubbed output changes nothing.
+    let second = run_pii_case("south-america-idem", Some("all"), &[("doc", &cli.texts[0])]);
+    assert_eq!(second.code, 0, "stderr={}", second.stderr);
+    assert_eq!(second.texts, cli.texts);
+    let steps = second.report.get("steps").unwrap().as_array().unwrap();
+    let pii = &steps[0];
+    assert_eq!(int(pii, "modified"), 0);
+    assert!(pii.get("counters").unwrap().as_object().unwrap().is_empty());
+}
+
+#[test]
+fn new_country_codes_parse_and_roundtrip() {
+    for code in ["bo", "ec", "py", "uy", "ve", "BO", " Ec ", "pY", "UY", "VE"] {
+        let parsed = parse_countries(code).unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].code(), code.trim().to_ascii_lowercase());
+    }
+    assert_eq!(
+        parse_countries("all").unwrap(),
+        vec![
+            PiiCountry::Cl,
+            PiiCountry::Br,
+            PiiCountry::Ar,
+            PiiCountry::Pe,
+            PiiCountry::Co,
+            PiiCountry::Bo,
+            PiiCountry::Ec,
+            PiiCountry::Py,
+            PiiCountry::Uy,
+            PiiCountry::Ve,
+        ]
+    );
+    assert_eq!(
+        parse_countries("ve, bo, VE, ec").unwrap(),
+        vec![PiiCountry::Ve, PiiCountry::Bo, PiiCountry::Ec,]
+    );
+    let err = parse_countries("cl,zz").unwrap_err();
+    for code in ["bo", "ec", "py", "uy", "ve", "all"] {
+        assert!(err.contains(code), "err={err}");
+    }
+}
+
+fn all_zero_counters() -> [(&'static str, i64); 15] {
     [
         ("CC", 0),
+        ("CEDULA", 0),
+        ("CI", 0),
         ("CNPJ", 0),
         ("CPF", 0),
         ("CUIL", 0),
@@ -463,6 +622,7 @@ fn all_zero_counters() -> [(&'static str, i64); 12] {
         ("IP", 0),
         ("NIT", 0),
         ("PHONE", 0),
+        ("RIF", 0),
         ("RUC", 0),
         ("RUT", 0),
     ]

@@ -17,11 +17,24 @@ pacn = "0.1.0"
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
 
-All workspace crates are published on crates.io: `limpia 0.1.1`
-(updated to depend on `numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and
+Published on crates.io: `limpia 0.1.1` (updated to depend on
+`numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and
 `limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The old `ldlt-numrust 0.1.0` and
 `limpia 0.1.0` releases are yanked in favor of the renamed/re-published
 versions.
+
+Unpublished / in-repo:
+
+- `limpia-pii-bo`, `limpia-pii-ec`, `limpia-pii-py`, `limpia-pii-uy`,
+  `limpia-pii-ve` at `0.1.0` (new South American packs, not yet published).
+- `limpia 0.1.2` (unreleased; wires in the five new packs, depends on them via
+  path+version).
+
+Publish order when releasing 0.1.2: `limpia-pii-core 0.1.0` (already
+published) -> publish all 10 country crates `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve}
+0.1.0` (existing five already published; publish the new five) -> publish
+`limpia 0.1.2`. Do not publish `limpia 0.1.2` before the five new country
+crates are available on crates.io.
 
 ## Dry-run status
 

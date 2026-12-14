@@ -171,6 +171,18 @@ impl PiiRule for EcuadorCedulaRule {
         &[CEDULA_TAG]
     }
 
+    fn context_labels(&self) -> &'static [&'static str] {
+        // Cédula labels are shared with Colombia's CC rule; declaring them
+        // makes multi-country overlaps precision-first (left untouched) rather
+        // than mislabeled as CC in `--pii-countries all`.
+        &[
+            "cédula",
+            "cedula",
+            "cédula de identidad",
+            "cedula de identidad",
+        ]
+    }
+
     fn find(&self, text: &str, out: &mut Vec<PiiMatch>) {
         let (chars, offsets) = chars_with_offsets(text);
         let mut i = 0usize;
@@ -719,7 +731,15 @@ mod tests {
         assert_eq!(pack[0].tags(), &[CEDULA_TAG]);
         assert_eq!(pack[1].tags(), &[RUC_TAG]);
         assert_eq!(pack[2].tags(), &[PHONE_TAG]);
-        assert_eq!(pack[0].context_labels(), &[] as &[&str]);
+        assert_eq!(
+            pack[0].context_labels(),
+            &[
+                "cédula",
+                "cedula",
+                "cédula de identidad",
+                "cedula de identidad"
+            ]
+        );
         assert_eq!(pack[1].context_labels(), &["ruc"]);
         assert_eq!(pack[2].context_labels(), &[] as &[&str]);
 

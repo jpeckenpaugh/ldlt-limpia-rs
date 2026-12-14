@@ -57,7 +57,7 @@ target/release/bench_dedup /tmp/limpia-eval/corpus.jsonl
 | Suite | Result |
 |---|---|
 | Python `.venv/bin/pytest` | 257 passed, 0 failed (2.74 s) |
-| Rust `cargo test --workspace` | 166 tests passed, 0 failed: 79 `limpia` unit + 70 PII-crate unit + 4 CLI parity + 12 PII-country + 1 doc-test (details below) |
+| Rust `cargo test --workspace` | 223 tests passed, 0 failed: 79 `limpia` unit + 125 PII-crate unit + 4 CLI parity + 14 PII-country + 1 doc-test (details below) |
 | Rust `cargo build --release --bins` | succeeded (only local path dependencies) |
 
 ## CLI parity findings
@@ -465,3 +465,53 @@ external dependencies beyond `pacn`/`numrust`, no `unsafe`).
   decompressed parity is exact.
 - Gzip is selected by the `.gz` suffix only; gzip content with a non-`.gz` name
   is treated as plain JSONL and fails UTF-8/JSON parsing as before.
+
+## South America PII completion (Phase 3)
+
+Five new country packs complete coverage of all ten South American countries
+(Chile, Brazil, Argentina, Peru, Colombia, Bolivia, Ecuador, Paraguay, Uruguay,
+Venezuela):
+
+| Crate | Rules / tags | Unit tests |
+|---|---|---:|
+| `limpia-pii-bo` | context-gated CI (`CI`), context-gated NIT (`NIT`), `+591` phones (`PHONE`) | 9 |
+| `limpia-pii-ec` | mod-10 checksum cédula (`CEDULA`), natural-person RUC (`RUC`), `+593` phones (`PHONE`) | 12 |
+| `limpia-pii-py` | context-gated CI (`CI`), DNIT mod-11 RUC (`RUC`), `+595` phones (`PHONE`) | 11 |
+| `limpia-pii-uy` | context-gated/checksum CI (`CI`), 12-digit DGI RUT (`RUT`), `+598` phones (`PHONE`) | 11 |
+| `limpia-pii-ve` | `V`/`E`-prefixed or context-gated CI (`CI`), SENIAT mod-11 RIF (`RIF`), `+58` phones (`PHONE`) | 12 |
+
+Integration changes:
+
+- `PiiCountry` extended with `Bo`, `Ec`, `Py`, `Uy`, `Ve`; codes `bo`, `ec`,
+  `py`, `uy`, `ve`; `all` expands to all 10 in canonical order
+  `cl,br,ar,pe,co,bo,ec,py,uy,ve`.
+- `limpia` manifest bumped to `0.1.2` (unreleased) with path+version deps on
+  the five new `0.1.0` country crates; default Chile `--pii`/`scrub()` path
+  unchanged.
+- `EcuadorCedulaRule` declares the shared `cédula`/`cedula` context labels so
+  multi-country overlap with Colombia's CC rule is resolved precision-first
+  (left untouched) instead of mislabeled as `CC`; single-country Ecuador mode
+  still scrubs it as `<CEDULA>`.
+- `tests/pii_countries.rs` adds per-country fixtures for BO/EC/PY/UY/VE,
+  a 10-country `--pii-countries all` tag/counter test (deterministic,
+  idempotent, explicit 10-code list identical to `all`), and parsing tests for
+  the new codes/invalid-code error listing.
+
+Test results after integration:
+
+| Suite | Result |
+|---|---|
+| `cargo test --workspace` | 223 passed, 0 failed |
+| `limpia` unit | 79 passed |
+| `limpia-pii-core` unit | 20 passed |
+| `limpia-pii-cl` / `br` / `ar` / `pe` / `co` | 8 / 11 / 11 / 11 / 9 passed |
+| `limpia-pii-bo` / `ec` / `py` / `uy` / `ve` | 9 / 12 / 11 / 11 / 12 passed |
+| `tests/cli_parity.rs` | 4 passed |
+| `tests/pii_countries.rs` | 14 passed |
+| `limpia-pii-core` doc-test | 1 passed |
+
+Validation (default `--pii` Chile parity and `all` smoke) is recorded after the
+integration run; the default pipeline remains byte-identical to Python on
+`examples/sample_es.jsonl` for all four configs and on the 6,009-document
+corpus (2,194/6,009 kept). Repeated `--pii-countries all` runs produce
+byte-identical output JSONL and report JSON.

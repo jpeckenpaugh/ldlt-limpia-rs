@@ -16,6 +16,11 @@ reproduce its outputs byte-for-byte while improving throughput.
 | `limpia-pii-ar` | Argentina: CUIT/CUIL, context-gated DNI, `+54` phones |
 | `limpia-pii-pe` | Peru: RUC, context-gated DNI, `+51` phones |
 | `limpia-pii-co` | Colombia: NIT, context-gated cédula, `+57` phones |
+| `limpia-pii-bo` | Bolivia: context-gated CI/NIT, `+591` phones |
+| `limpia-pii-ec` | Ecuador: checksum cédula, natural-person RUC, `+593` phones |
+| `limpia-pii-py` | Paraguay: context-gated CI, checksum RUC, `+595` phones |
+| `limpia-pii-uy` | Uruguay: context-gated/checksum CI, 12-digit RUT, `+598` phones |
+| `limpia-pii-ve` | Venezuela: `V`/`E` or context-gated CI, checksum RIF, `+58` phones |
 
 Dependencies are the published zero-dependency crates
 [numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for

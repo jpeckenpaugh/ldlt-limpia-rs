@@ -31,7 +31,10 @@ const RUN_USAGE: &str =
                     [--lang L] [--no-quality] [--exact-dedup] [--pii]\n\
                     [--pii-countries LIST] [--decontam PATH] [--decontam-n N]\n\
                     [--decontam-mode drop|flag] [--decontam-min-matches N]\n\
-                    [--decontam-min-fraction F]\n";
+                    [--decontam-min-fraction F]\n\
+\n\
+PII country codes for --pii-countries (comma-separated, case-insensitive):\n\
+  cl, br, ar, pe, co, bo, ec, py, uy, ve, or all (all 10 countries; default cl)\n";
 
 const DEDUP_USAGE: &str =
     "usage: limpia dedup <input> <output> [--report PATH] [--text-key K] [--id-key K]\n\

@@ -2,9 +2,10 @@
 //!
 //! The actual engine and generic rules live in `limpia-pii-core`; country
 //! rule packs live in `limpia-pii-cl`, `limpia-pii-br`, `limpia-pii-ar`,
-//! `limpia-pii-pe` and `limpia-pii-co`. This module wires the default Chile
-//! pack (email -> RUT -> phone -> IPv4) and multi-country selections into
-//! limpia's [`Transform`] pipeline.
+//! `limpia-pii-pe`, `limpia-pii-co`, `limpia-pii-bo`, `limpia-pii-ec`,
+//! `limpia-pii-py`, `limpia-pii-uy` and `limpia-pii-ve`. This module wires the
+//! default Chile pack (email -> RUT -> phone -> IPv4) and multi-country
+//! selections into limpia's [`Transform`] pipeline.
 
 use std::sync::OnceLock;
 
@@ -29,16 +30,31 @@ pub enum PiiCountry {
     Pe,
     /// Colombia (NIT, context-gated CC, +57 phones).
     Co,
+    /// Bolivia (context-gated CI and NIT, +591 phones).
+    Bo,
+    /// Ecuador (checksum-validated cédula, natural-person RUC, +593 phones).
+    Ec,
+    /// Paraguay (context-gated CI, checksum-validated RUC, +595 phones).
+    Py,
+    /// Uruguay (context-gated/checksum CI, 12-digit RUT, +598 phones).
+    Uy,
+    /// Venezuela (V/E-prefixed or context-gated CI, checksum RIF, +58 phones).
+    Ve,
 }
 
 impl PiiCountry {
     /// All supported countries in canonical CLI order.
-    pub const ALL: [PiiCountry; 5] = [
+    pub const ALL: [PiiCountry; 10] = [
         PiiCountry::Cl,
         PiiCountry::Br,
         PiiCountry::Ar,
         PiiCountry::Pe,
         PiiCountry::Co,
+        PiiCountry::Bo,
+        PiiCountry::Ec,
+        PiiCountry::Py,
+        PiiCountry::Uy,
+        PiiCountry::Ve,
     ];
 
     /// Lowercase two-letter code used by `--pii-countries`.
@@ -49,6 +65,11 @@ impl PiiCountry {
             PiiCountry::Ar => "ar",
             PiiCountry::Pe => "pe",
             PiiCountry::Co => "co",
+            PiiCountry::Bo => "bo",
+            PiiCountry::Ec => "ec",
+            PiiCountry::Py => "py",
+            PiiCountry::Uy => "uy",
+            PiiCountry::Ve => "ve",
         }
     }
 
@@ -60,8 +81,13 @@ impl PiiCountry {
             "ar" => Ok(PiiCountry::Ar),
             "pe" => Ok(PiiCountry::Pe),
             "co" => Ok(PiiCountry::Co),
+            "bo" => Ok(PiiCountry::Bo),
+            "ec" => Ok(PiiCountry::Ec),
+            "py" => Ok(PiiCountry::Py),
+            "uy" => Ok(PiiCountry::Uy),
+            "ve" => Ok(PiiCountry::Ve),
             other => Err(format!(
-                "invalid country code '{other}' (valid: cl, br, ar, pe, co, all)"
+                "invalid country code '{other}' (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)"
             )),
         }
     }
@@ -74,6 +100,11 @@ impl PiiCountry {
             PiiCountry::Ar => limpia_pii_ar::rules(),
             PiiCountry::Pe => limpia_pii_pe::rules(),
             PiiCountry::Co => limpia_pii_co::rules(),
+            PiiCountry::Bo => limpia_pii_bo::rules(),
+            PiiCountry::Ec => limpia_pii_ec::rules(),
+            PiiCountry::Py => limpia_pii_py::rules(),
+            PiiCountry::Uy => limpia_pii_uy::rules(),
+            PiiCountry::Ve => limpia_pii_ve::rules(),
         }
     }
 }
@@ -81,11 +112,13 @@ impl PiiCountry {
 /// Parse a comma-separated list of country codes.
 ///
 /// Codes are case-insensitive and surrounding whitespace is ignored. `all`
-/// expands to `cl,br,ar,pe,co`. Duplicates are removed while preserving the
+/// expands to `cl,br,ar,pe,co,bo,ec,py,uy,ve`. Duplicates are removed while preserving the
 /// first-seen order. Empty input (or a list with no codes) is rejected.
 pub fn parse_countries(list: &str) -> Result<Vec<PiiCountry>, String> {
     if list.trim().is_empty() {
-        return Err("empty country list (valid: cl, br, ar, pe, co, all)".to_string());
+        return Err(
+            "empty country list (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)".to_string(),
+        );
     }
     let mut countries = Vec::new();
     for raw in list.split(',') {
@@ -107,7 +140,9 @@ pub fn parse_countries(list: &str) -> Result<Vec<PiiCountry>, String> {
         }
     }
     if countries.is_empty() {
-        return Err("empty country list (valid: cl, br, ar, pe, co, all)".to_string());
+        return Err(
+            "empty country list (valid: cl, br, ar, pe, co, bo, ec, py, uy, ve, all)".to_string(),
+        );
     }
     Ok(countries)
 }

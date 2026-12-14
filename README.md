@@ -23,10 +23,14 @@ Upstream Python implementation: **[GonzaloFuentes1/limpia](https://github.com/Go
 - **Spanish and Portuguese data curation.** Four bundled threshold configs with
   auditable YAML provenance (`es`, `pt`, `es-fineweb2`, `pt-fineweb2`) and
   typographic adaptations for Spanish and Portuguese web text.
-- **Modular LatAm PII packs.** A shared PII engine plus country crates for
-  Chile (`RUT`, `+56`), Brazil (`CPF`, `CNPJ`, `+55`), Argentina
-  (`CUIT`/`CUIL`, context-gated `DNI`, `+54`), Peru (`RUC`, context-gated
-  `DNI`, `+51`), and Colombia (`NIT`, context-gated `CC`, `+57`).
+- **Modular LatAm PII packs.** A shared PII engine plus country crates for all
+  ten South American countries: Chile (`RUT`, `+56`), Brazil (`CPF`, `CNPJ`,
+  `+55`), Argentina (`CUIT`/`CUIL`, context-gated `DNI`, `+54`), Peru (`RUC`,
+  context-gated `DNI`, `+51`), Colombia (`NIT`, context-gated `CC`, `+57`),
+  Bolivia (context-gated `CI`/`NIT`, `+591`), Ecuador (check-digit `CEDULA`,
+  natural-person `RUC`, `+593`), Paraguay (context-gated `CI`, checksum `RUC`,
+  `+595`), Uruguay (context-gated/checksum `CI`, 12-digit `RUT`, `+598`), and
+  Venezuela (`V`/`E` or context-gated `CI`, checksum `RIF`, `+58`).
 - **Deterministic streaming I/O.** Plain `.jsonl` and transparent `.jsonl.gz`
   via the published zero-dependency `pacn` crate, with deterministic gzip headers
   (`MTIME=0`) and 64 KiB bounded buffers.
@@ -52,7 +56,7 @@ in [`docs/EVALS.md`](docs/EVALS.md).
 
 Correctness snapshot:
 
-- **166 Rust tests** (`cargo test --workspace`) and **257 Python upstream
+- **223 Rust tests** (`cargo test --workspace`) and **257 Python upstream
   tests** pass.
 - Output JSONL and report JSON are **byte-identical** to Python for all four
   configs, decontamination `flag` mode, default pipeline, and MinHash dedup
@@ -105,7 +109,7 @@ target/release/limpia dedup out/clean.jsonl out/dedup.jsonl \
 
 PII defaults to Chile (`--pii` alone matches upstream Chile behavior). Select
 countries with `--pii-countries` (comma-separated `cl`, `br`, `ar`, `pe`, `co`,
-or `all`):
+`bo`, `ec`, `py`, `uy`, `ve`, or `all` for all 10):
 
 ```sh
 target/release/limpia run input.jsonl out.jsonl --no-quality --pii \
@@ -134,6 +138,11 @@ crates/
   limpia-pii-ar/     Argentina: CUIT/CUIL, context-gated DNI, +54 phones
   limpia-pii-pe/     Peru: RUC, context-gated DNI, +51 phones
   limpia-pii-co/     Colombia: NIT, context-gated CC, +57 phones
+  limpia-pii-bo/     Bolivia: context-gated CI/NIT, +591 phones
+  limpia-pii-ec/     Ecuador: checksum CEDULA, natural-person RUC, +593 phones
+  limpia-pii-py/     Paraguay: context-gated CI, checksum RUC, +595 phones
+  limpia-pii-uy/     Uruguay: context-gated/checksum CI, 12-digit RUT, +598 phones
+  limpia-pii-ve/     Venezuela: V/E or context-gated CI, checksum RIF, +58 phones
 docs/                evals, benchmarks, architecture, PII, roadmap, releasing
 examples/            sample corpus and toy benchmark file
 scripts/             reproducible eval-corpus generator
@@ -141,10 +150,12 @@ scripts/             reproducible eval-corpus generator
 
 ## Status and limitations
 
-- Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>. All workspace
-  crates are published on crates.io at `0.1.0`: `limpia`, `limpia-pii-core`,
-  and `limpia-pii-{cl,br,ar,pe,co}`. Install the CLI with
-  `cargo install limpia`.
+- Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>. Published on
+  crates.io: `limpia 0.1.1`, `limpia-pii-core 0.1.0`, and
+  `limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The five new South American packs
+  (`limpia-pii-{bo,ec,py,uy,ve} 0.1.0`) and `limpia 0.1.2` are in-repo and
+  unreleased (not yet published); see [`docs/RELEASING.md`](docs/RELEASING.md).
+  Install the published CLI with `cargo install limpia`.
 - Compressed `.jsonl.gz` bytes differ from Python zlib archives, though
   decompressed JSONL and reports are byte-identical.
 - Ambiguous unlabelled multi-country PII overlaps are left untouched rather
