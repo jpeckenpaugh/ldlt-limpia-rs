@@ -17,42 +17,33 @@ pacn = "0.1.0"
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
 
-Published on crates.io: `limpia 0.1.1` (updated to depend on
-`numrust 0.1.0`) plus `limpia-pii-core 0.1.0` and the five original South
-American packs `limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The old `ldlt-numrust
-0.1.0` and `limpia 0.1.0` releases are yanked in favor of the
-renamed/re-published versions. (Verified against the crates.io API at
-integration time: `cl/br/ar/pe/co` are published at `0.1.0`; `bo/ec/py/uy/ve`
-and the 18 new packs do not yet exist on crates.io.)
+Published on crates.io: `limpia 0.1.1` (depends on `numrust 0.1.0`) plus
+`limpia-pii-core 0.1.0` and ten country packs at `0.1.0`:
+`limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve}`. The old `ldlt-numrust 0.1.0`
+and `limpia 0.1.0` releases are yanked in favor of the renamed/re-published
+versions.
 
-Unpublished / in-repo at version `0.1.0`:
+Unpublished / in-repo at version `0.1.0` (18 country packs):
 
-- `limpia-pii-{bo,ec,py,uy,ve}` (the remaining five South American packs from
-  the 0.1.2 cycle, still unpublished).
 - `limpia-pii-{mx,gt,hn,sv,ni,cr,pa,cu,do}` (Mexico, Guatemala, Honduras,
   El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Dominican Republic).
 - `limpia-pii-{es,pt,gq}` (Spain, Portugal, Equatorial Guinea).
 - `limpia-pii-{ao,mz,gw,cv,st,tl}` (Angola, Mozambique, Guinea-Bissau,
   Cabo Verde, Sao Tome and Principe, Timor-Leste).
 
-That is 23 unpublished country crates at `0.1.0` in addition to the five
-already published (`cl,br,ar,pe,co`), for all 28 country packs total. The CLI
-and library `limpia 0.1.3` is unreleased (supersedes the in-repo 0.1.2
+The CLI and library `limpia 0.1.3` is unreleased (supersedes the in-repo 0.1.2
 version, which was never published; it wires in all 28 country packs via
 path+version dependencies).
 
-Publish order when releasing 0.1.3: `limpia-pii-core 0.1.0` (already
-published) -> publish the 23 unpublished country crates at `0.1.0` in dependency
-order (they only depend on `limpia-pii-core 0.1.0`; for example
-`limpia-pii-{bo,ec,py,uy,ve,mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl}`)
--> publish `limpia 0.1.3`. Do not publish `limpia 0.1.3` before all 23 new
-country crates are available on crates.io. The five already-published packs
-(`cl,br,ar,pe,co` at `0.1.0`) need no republish unless their code changes.
+Publish order when releasing 0.1.3: `limpia-pii-core 0.1.0` is already
+published -> publish the 18 remaining country crates at `0.1.0` (they only
+depend on `limpia-pii-core`) -> publish `limpia 0.1.3`. Do not publish
+`limpia 0.1.3` before all 18 remaining packs are on crates.io.
 
 ## Resumable publish helper
 
-`scripts/publish_release.py` publishes the 23 unpublished country crates
-(`0.1.0`) and then `limpia 0.1.3`. It queries the crates.io API to skip any
+`scripts/publish_release.py` publishes the remaining unpublished country
+crates (`0.1.0`) and then `limpia 0.1.3`. It queries the crates.io API to skip any
 crate/version already published, runs one `cargo publish -p <crate>` at a time,
 and handles HTTP 429 rate limits. By default it stops on the first rate limit
 and prints the exact UTC retry time and remaining plan; pass `--wait` to sleep
@@ -97,8 +88,9 @@ cargo package -p limpia-pii-core --allow-dirty
 
 - `README.md` — concise landing page (overview, quick start, benchmark/eval
   snapshot, documentation links, layout summary, status, license/attribution).
-- `docs/USAGE.md` — full CLI reference, PII country selection, gzip behavior,
-  report format, and `limpia_version` parity note.
+- `docs/USAGE.md` — full CLI reference, `config/default.toml`/Docker usage,
+  PII country selection, gzip behavior, report format, and `limpia_version`
+  parity note.
 - `docs/EVALS.md` — correctness/parity evidence and test results.
 - `docs/BENCHMARKS.md` — performance methodology, tables, commands.
 - `docs/ARCHITECTURE.md` — crates, pipeline, deterministic contracts.
@@ -115,12 +107,20 @@ crates.io/docs.rs after publishing).
 
 Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
 
-`.github/workflows/ci.yml` runs format check, workspace tests, release build,
-and documentation build. Because `numrust` and `pacn` are now fetched from
-crates.io, a fresh GitHub checkout resolves those dependencies normally; only
-the workspace PII crates remain local path members. Any optional Python parity
-job should check out upstream Python `limpia` at a pinned commit in its own
-workflow.
+`.github/workflows/ci.yml` has two jobs:
+
+- `test`: format check, `cargo test --workspace`, `cargo test --all-targets`,
+  locked release build, and rustdoc.
+- `parity`: checks out upstream Python `limpia` at pinned commit
+  `6152a132e649605337ea1476ea517012941779f4`, sets up its venv, builds the
+  Rust release binary, and runs `scripts/parity_check.py --with-corpus` to
+  compare sample configs, flag mode, dedup, Python gzip input, and the
+  generated 6,009-doc corpus byte-for-byte.
+
+`numrust` and `pacn` resolve from crates.io; only workspace PII crates remain
+local path members. The `Dockerfile` builds the release CLI in a multi-stage
+`rust:1.99-bookworm` image and runs as a non-root user on `debian:bookworm-slim`
+with `/app/config/default.toml` and `/app/examples` bundled.
 
 ## Pre-release checklist
 
@@ -132,12 +132,13 @@ workflow.
 - [x] Published baseline on crates.io: `limpia-pii-core 0.1.0`,
       `limpia-pii-{cl,br,ar,pe,co} 0.1.0`, and `limpia 0.1.1` (with
       `numrust 0.1.0` and `pacn 0.1.0`).
-- [x] Run `cargo fmt --all --check`, `cargo doc --workspace --no-deps` (CI
-      green on `main`).
+- [x] Run `cargo fmt --all --check`, `cargo test --workspace`,
+      `cargo doc --workspace --no-deps` (CI green on `main`, with parity job).
 - [x] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
       `docs/EVALS.md` after the docs sync.
-- [ ] Publish the 23 unpublished `limpia-pii-* 0.1.0` country crates before
-      publishing `limpia 0.1.3` (see dependency status above).
+- [ ] Publish the 18 remaining `limpia-pii-* 0.1.0` country crates before
+      publishing `limpia 0.1.3` (use `scripts/publish_release.py`; bo/ec/py/uy/ve
+      are already published).
 - [ ] Tag the GitHub release after publishing `limpia 0.1.3`; preserve upstream
       attribution to Gonzalo Fuentes / upstream `limpia` and MIT `LICENSE`.
 - [x] Verify the CI badge URL in README matches the repository and Actions

@@ -47,6 +47,12 @@ versions use `0.x` while pre-publication.
   `docs/USAGE.md` (full CLI/PII/gzip/report reference), and synchronized
   architecture, PII, evals, roadmap, benchmarks, and releasing docs with the
   current 28-pack/release state.
+- Added `config/default.toml` runtime defaults (loaded by CLI; override with
+  `LIMPIA_CONFIG`), `Dockerfile`/`.dockerignore`, `scripts/parity_check.py`,
+  and a pinned-upstream Python parity CI job; test job now runs
+  `cargo test --all-targets` and locked release build.
+- Release status synced: ten country packs (`cl,br,ar,pe,co,bo,ec,py,uy,ve`)
+  published at `0.1.0`; 18 country packs and `limpia 0.1.3` remain.
 
 ## [0.1.2] - 2026-12-14 (unreleased; superseded by 0.1.3)
 

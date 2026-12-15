@@ -1,0 +1,31 @@
+# Runtime defaults for the `limpia` CLI.
+#
+# CLI flags override values in this file. Set LIMPIA_CONFIG=/path/to/file.toml
+# to load a different defaults file. If this file is absent, the binary falls
+# back to identical built-in defaults.
+
+[run]
+# JSONL fields
+text_key = "text"
+id_key = "id"
+# Bundled language config: es, pt, es-fineweb2, pt-fineweb2 (or a YAML path)
+lang = "es"
+no_quality = false
+exact_dedup = false
+pii = false
+# Comma-separated country codes or "all"
+pii_countries = "cl"
+decontam_n = 13
+decontam_mode = "drop"
+decontam_min_matches = 1
+decontam_min_fraction = 0.0
+
+[dedup]
+text_key = "text"
+id_key = "id"
+threshold = 0.8
+num_perm = 128
+ngram = 5
+unit = "word"
+seed = 0
+verify = false

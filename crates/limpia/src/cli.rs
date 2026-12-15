@@ -19,6 +19,7 @@ use crate::io::{read_jsonl, write_jsonl};
 use crate::json::{to_json_pretty_sorted, JsonValue};
 use crate::pii::{parse_countries, PIIScrubber, PiiCountry};
 use crate::pipeline::{Pipeline, Step, LIMPIA_VERSION};
+use crate::settings::{load_defaults, DedupDefaults, RunDefaults};
 
 const USAGE: &str = "usage: limpia [-h] [--version] {run,dedup} ...\n\
 \n\
@@ -113,7 +114,8 @@ fn run_args(args: &[String]) -> Result<i32, String> {
                 print!("{RUN_USAGE}");
                 return Ok(0);
             }
-            let parsed = parse_run(rest)?;
+            let defaults = load_defaults()?;
+            let parsed = parse_run(rest, &defaults.run)?;
             cmd_run(&parsed)
         }
         "dedup" => {
@@ -121,7 +123,8 @@ fn run_args(args: &[String]) -> Result<i32, String> {
                 print!("{DEDUP_USAGE}");
                 return Ok(0);
             }
-            let parsed = parse_dedup(rest)?;
+            let defaults = load_defaults()?;
+            let parsed = parse_dedup(rest, &defaults.dedup)?;
             cmd_dedup(&parsed)
         }
         "--version" => {
@@ -176,24 +179,26 @@ fn parse_f64(value: &str, opt: &str) -> Result<f64, String> {
     Ok(parsed)
 }
 
-fn parse_run(args: &[String]) -> Result<RunArgs, String> {
+fn parse_run(args: &[String], defaults: &RunDefaults) -> Result<RunArgs, String> {
     let mut positional: Vec<String> = Vec::new();
+    let pii_countries = parse_countries(&defaults.pii_countries)
+        .map_err(|e| format!("config/default.toml pii_countries: {e}"))?;
     let mut parsed = RunArgs {
         input: String::new(),
         output: String::new(),
         report: None,
-        text_key: "text".to_string(),
-        id_key: "id".to_string(),
-        lang: "es".to_string(),
-        no_quality: false,
-        exact_dedup: false,
-        pii: false,
-        pii_countries: vec![PiiCountry::Cl],
+        text_key: defaults.text_key.clone(),
+        id_key: defaults.id_key.clone(),
+        lang: defaults.lang.clone(),
+        no_quality: defaults.no_quality,
+        exact_dedup: defaults.exact_dedup,
+        pii: defaults.pii,
+        pii_countries,
         decontam: None,
-        decontam_n: 13,
-        decontam_mode: "drop".to_string(),
-        decontam_min_matches: 1,
-        decontam_min_fraction: 0.0,
+        decontam_n: defaults.decontam_n,
+        decontam_mode: defaults.decontam_mode.clone(),
+        decontam_min_matches: defaults.decontam_min_matches,
+        decontam_min_fraction: defaults.decontam_min_fraction,
     };
     let mut i = 0usize;
     let mut only_positional = false;
@@ -291,20 +296,20 @@ fn parse_run(args: &[String]) -> Result<RunArgs, String> {
     Ok(parsed)
 }
 
-fn parse_dedup(args: &[String]) -> Result<DedupArgs, String> {
+fn parse_dedup(args: &[String], defaults: &DedupDefaults) -> Result<DedupArgs, String> {
     let mut positional: Vec<String> = Vec::new();
     let mut parsed = DedupArgs {
         input: String::new(),
         output: String::new(),
         report: None,
-        text_key: "text".to_string(),
-        id_key: "id".to_string(),
-        threshold: 0.8,
-        num_perm: 128,
-        ngram: 5,
-        unit: "word".to_string(),
-        seed: 0,
-        verify: false,
+        text_key: defaults.text_key.clone(),
+        id_key: defaults.id_key.clone(),
+        threshold: defaults.threshold,
+        num_perm: defaults.num_perm,
+        ngram: defaults.ngram,
+        unit: defaults.unit.clone(),
+        seed: defaults.seed,
+        verify: defaults.verify,
     };
     let mut i = 0usize;
     let mut only_positional = false;

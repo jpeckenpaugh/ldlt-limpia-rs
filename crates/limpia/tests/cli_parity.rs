@@ -402,3 +402,46 @@ fn gzip_cli_matches_plain_and_is_deterministic() {
         "gzip output must be deterministic across runs"
     );
 }
+
+#[test]
+fn config_defaults_are_loaded_by_cli() {
+    let dir = temp_dir("config_defaults");
+    let cfg = dir.join("custom.toml");
+    fs::write(&cfg, "[run]\npii = true\npii_countries = \"cl\"\n").unwrap();
+    let input = examples_dir().join("sample_es.jsonl");
+    let out_cfg = dir.join("out_cfg.jsonl");
+    let rep_cfg = dir.join("rep_cfg.json");
+    let out_flag = dir.join("out_flag.jsonl");
+    let rep_flag = dir.join("rep_flag.json");
+
+    let cfg_run = Command::new(bin())
+        .env("LIMPIA_CONFIG", &cfg)
+        .args([
+            "run",
+            input.to_str().unwrap(),
+            out_cfg.to_str().unwrap(),
+            "--report",
+            rep_cfg.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(
+        cfg_run.status.code(),
+        Some(0),
+        "stderr={}",
+        String::from_utf8_lossy(&cfg_run.stderr)
+    );
+
+    let (code, stdout, stderr) = run_cli(&[
+        "run",
+        input.to_str().unwrap(),
+        out_flag.to_str().unwrap(),
+        "--pii",
+        "--report",
+        rep_flag.to_str().unwrap(),
+    ]);
+    assert_eq!(code, 0, "stderr={stderr}");
+    assert!(stdout.is_empty());
+    assert_eq!(fs::read(&out_cfg).unwrap(), fs::read(&out_flag).unwrap());
+    assert_eq!(fs::read(&rep_cfg).unwrap(), fs::read(&rep_flag).unwrap());
+}

@@ -10,4 +10,5 @@ pub mod io;
 pub mod json;
 pub mod pii;
 pub mod pipeline;
+pub mod settings;
 pub mod text;

@@ -15,6 +15,27 @@ cargo install limpia
 
 Release binaries: `target/release/limpia` and `target/release/bench_dedup`.
 
+## Runtime configuration and container
+
+CLI defaults are stored in [`../config/default.toml`](../config/default.toml)
+(`[run]` and `[dedup]` tables covering language, keys, PII country list,
+decontamination, and dedup parameters). CLI flags override these values. The
+binary searches the current directory and its ancestors for
+`config/default.toml`; set `LIMPIA_CONFIG=/path/to/config.toml` to use an
+alternate file. If no config file is found, identical built-in defaults apply.
+
+Build and run in the provided container (from the repository root):
+
+```sh
+docker build -t ldlt-limpia-rs .
+docker run --rm -v "$PWD/out:/app/out" ldlt-limpia-rs run \
+  /app/examples/sample_es.jsonl /app/out/clean.jsonl --lang es --pii
+```
+
+The image bundles `limpia`, `bench_dedup`, `config/default.toml`, and
+`examples/` under `/app`, runs as a non-root user, and uses
+`ENTRYPOINT ["limpia"]`.
+
 ## `limpia run`
 
 One streaming pass through quality filters, optional exact dedup,

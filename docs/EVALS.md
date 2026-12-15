@@ -57,7 +57,7 @@ target/release/bench_dedup /tmp/limpia-eval/corpus.jsonl
 | Suite | Result |
 |---|---|
 | Python `.venv/bin/pytest` | 257 passed, 0 failed (2.74 s) |
-| Rust `cargo test --workspace` | 404 tests passed, 0 failed: 79 `limpia` unit + 304 PII-crate unit (20 core + 284 across 28 country packs) + 4 CLI parity + 16 PII-country + 1 doc-test (details below) |
+| Rust `cargo test --workspace` | 408 tests passed, 0 failed: 82 `limpia` unit (incl. 3 settings tests) + 304 PII-crate unit (20 core + 284 across 28 country packs) + 5 CLI parity + 16 PII-country + 1 doc-test (details below) |
 | Rust `cargo build --release --bins` | succeeded (`numrust 0.1.0` and `pacn 0.1.0` from crates.io; workspace PII crates via path) |
 
 ## CLI parity findings
@@ -617,3 +617,26 @@ Validation (default `--pii` Chile parity, release binary vs upstream Python
   single-country mode scrubs them (`gq`/`pa`/`co` → DNI/CI/CC; `ec` → CEDULA;
   `ni`/`hn`/`gt` → CI/DNI/DPI), and explicit labels disambiguate
   (`DNI 1234567890101` → `<DNI>`).
+
+
+## CI hardening, runtime config, and container
+
+- Added `config/default.toml` runtime defaults (`[run]`/`[dedup]`), loaded by
+  `crates/limpia/src/settings.rs`; CLI flags override defaults and
+  `LIMPIA_CONFIG` selects an alternate file. Verified shipped config equals the
+  built-in defaults and that loading a custom `pii = true` config produces the
+  same output as passing `--pii`.
+- Added multi-stage `Dockerfile` (Rust 1.99 bookworm builder, Debian bookworm
+  slim runtime, non-root user, `/app/config` and `/app/examples` bundled).
+- Added `scripts/parity_check.py` and a `parity` GitHub Actions job that checks
+  out upstream Python `limpia` at pinned commit
+  `6152a132e649605337ea1476ea517012941779f4` and compares sample configs
+  (`es`, `pt`, `es-fineweb2`, `pt-fineweb2`), flag mode, sample dedup, Python
+  gzip input, and generated-corpus run/dedup output/report bytes.
+- CI `test` job now also runs `cargo test --all-targets` and locked release
+  build; stale local-path-dependency comment removed.
+- Local parity run of `scripts/parity_check.py --with-corpus` passed all 18
+  comparisons (`ALL PARITY CHECKS PASSED`).
+- Docker image build could not be executed on the development machine because
+  the Docker daemon was not running; Dockerfile syntax/manifest paths are
+  committed for CI/local builds.

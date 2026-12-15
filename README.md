@@ -74,8 +74,9 @@ results are in [`docs/EVALS.md`](docs/EVALS.md).
 
 Correctness snapshot:
 
-- **404 Rust tests** (`cargo test --workspace`) and **257 Python upstream
-  tests** pass.
+- **408 Rust tests** (`cargo test --workspace`) and **257 Python upstream
+  tests** pass, including a CI parity job that runs both CLIs side by side on
+  sample, gzip, and generated-corpus fixtures.
 - Output JSONL and report JSON are **byte-identical** to Python for all four
   configs, decontamination `flag` mode, default pipeline, and MinHash dedup
   (including RNG-dependent clustering: 3,449/6,009 kept, 55 clusters).
@@ -116,16 +117,19 @@ crates/limpia-pii-*/   28 country PII packs (cl, br, ar, pe, co, bo, ec, py, uy,
                        cv, st, tl)
 docs/                  usage, evals, benchmarks, architecture, PII, roadmap, releasing
 examples/              sample corpus and toy benchmark file
-scripts/               reproducible eval-corpus generator
+config/default.toml    runtime CLI defaults (override with LIMPIA_CONFIG)
+Dockerfile             multi-stage container build for limpia + bench_dedup
+scripts/               eval-corpus generator, parity checks, resumable publisher
 ```
 
 ## Status
 
-Published baseline on crates.io: `limpia 0.1.1`, `limpia-pii-core 0.1.0`, and
-`limpia-pii-{cl,br,ar,pe,co} 0.1.0`. The remaining 23 country packs (`0.1.0`)
-and `limpia 0.1.3` are in-repo and not yet published; the published CLI installs
-with `cargo install limpia`. See
-[`docs/RELEASING.md`](docs/RELEASING.md) for the pending release order and
+Published on crates.io: `limpia 0.1.1`, `limpia-pii-core 0.1.0`, and ten
+country packs `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve} 0.1.0`. The remaining
+18 country packs (`mx, gt, hn, sv, ni, cr, pa, cu, do, es, pt, gq, ao, mz, gw,
+cv, st, tl`) and `limpia 0.1.3` are in-repo and awaiting the rate-limited
+publish run; the published CLI installs with `cargo install limpia`. See
+[`docs/RELEASING.md`](docs/RELEASING.md) for release state/order and
 [`docs/PII.md`](docs/PII.md#limitations) for PII scope/ambiguity caveats.
 
 ## Upstream and license

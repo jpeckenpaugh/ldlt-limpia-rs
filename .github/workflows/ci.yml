@@ -31,13 +31,51 @@ jobs:
       - name: Workspace tests
         run: cargo test --workspace
 
+      - name: All-targets tests
+        run: cargo test --all-targets
+
       - name: Release build
-        run: cargo build --release --bins
+        run: cargo build --release --bins --locked
 
       - name: Rustdoc
         run: cargo doc --workspace --no-deps
 
-# NOTE: This workflow expects the local path dependencies (ldlt-numrust and
-# pacn) to be available. Resolve docs/RELEASING.md section 1 before enabling
-# this workflow on a public remote, or extend checkout steps to fetch pinned
-# sibling repositories.
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Rust port
+        uses: actions/checkout@v4
+        with:
+          path: rust-port
+
+      - name: Checkout upstream Python limpia (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: GonzaloFuentes1/limpia
+          ref: 6152a132e649605337ea1476ea517012941779f4
+          path: upstream
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust release binaries
+        working-directory: rust-port
+        run: cargo build --release --bins --locked
+
+      - name: Set up upstream Python environment
+        working-directory: upstream
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv -e ".[dev]"
+
+      - name: Run Python-vs-Rust parity evals
+        working-directory: rust-port
+        run: |
+          python3 scripts/parity_check.py \
+            --python-limpia "$GITHUB_WORKSPACE/upstream/.venv/bin/limpia" \
+            --rust-limpia "$PWD/target/release/limpia" \
+            --with-corpus

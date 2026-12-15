@@ -6,12 +6,13 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Near term
 
-- Publish the 23 remaining country PII crates (`0.1.0`) and `limpia 0.1.3`
-  in dependency order (`limpia-pii-core` is already published); see
+- Publish the 18 remaining country PII crates (`0.1.0`) and `limpia 0.1.3`
+  in dependency order using `scripts/publish_release.py` (ten country packs,
+  `limpia-pii-core`, and `limpia 0.1.1` are already published); see
   [`RELEASING.md`](RELEASING.md) for the full release sequence.
 - Tag the GitHub release after `limpia 0.1.3` is published.
-- Add a pinned CI job that checks parity against upstream Python `limpia` at a
-  committed revision, in addition to the Rust workspace tests.
+- Keep the pinned CI parity job green against upstream Python `limpia`
+  (`scripts/parity_check.py --with-corpus`).
 - Keep the benchmark report reproducible: regenerate the seeded corpus with
   `scripts/gen_eval_corpus.py` and refresh
   [`BENCHMARKS.md`](BENCHMARKS.md) when performance-sensitive code changes.
@@ -55,7 +56,7 @@ mechanics (dependency strategy, Cargo packaging, CI), see
 
 ## Packaging and community
 
-- Publish the remaining 23 country packs and `limpia 0.1.3` to crates.io/docs.rs
+- Publish the remaining 18 country packs and `limpia 0.1.3` to crates.io/docs.rs
   (dependency strategy is settled: `numrust 0.1.0` and `pacn 0.1.0` are
   published).
 - Keep upstream attribution and citation links in the repository README and
