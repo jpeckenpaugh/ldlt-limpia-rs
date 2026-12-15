@@ -630,7 +630,7 @@ Validation (default `--pii` Chile parity, release binary vs upstream Python
   slim runtime, non-root user, `/app/config` and `/app/examples` bundled).
 - Added `scripts/parity_check.py` and a `parity` GitHub Actions job that checks
   out upstream Python `limpia` at pinned commit
-  `6152a132e649605337ea1476ea517012941779f4` and compares sample configs
+  `e7066e577e06b6d7a9efc2d00c33fe855371540f` and compares sample configs
   (`es`, `pt`, `es-fineweb2`, `pt-fineweb2`), flag mode, sample dedup, Python
   gzip input, and generated-corpus run/dedup output/report bytes.
 - CI `test` job now also runs `cargo test --all-targets` and locked release

@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: GonzaloFuentes1/limpia
-          ref: 6152a132e649605337ea1476ea517012941779f4
+          ref: e7066e577e06b6d7a9efc2d00c33fe855371540f
           path: upstream
 
       - name: Install uv

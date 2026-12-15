@@ -112,7 +112,7 @@ Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
 - `test`: format check, `cargo test --workspace`, `cargo test --all-targets`,
   locked release build, and rustdoc.
 - `parity`: checks out upstream Python `limpia` at pinned commit
-  `6152a132e649605337ea1476ea517012941779f4`, sets up its venv, builds the
+  `e7066e577e06b6d7a9efc2d00c33fe855371540f`, sets up its venv, builds the
   Rust release binary, and runs `scripts/parity_check.py --with-corpus` to
   compare sample configs, flag mode, dedup, Python gzip input, and the
   generated 6,009-doc corpus byte-for-byte.
