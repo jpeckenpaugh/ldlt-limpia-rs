@@ -3,7 +3,7 @@
 Notable changes to `ldlt-limpia-rs`. Format loosely follows Keep a Changelog;
 versions use `0.x` while pre-publication.
 
-## [Unreleased] - 0.1.3
+## [0.1.3] - 2026-12-15
 
 ### Added
 - New Central/North America and Caribbean PII packs:
@@ -52,8 +52,8 @@ versions use `0.x` while pre-publication.
   and a pinned-upstream Python parity CI job; test job now runs
   `cargo test --all-targets` and locked release build, and a container job
   builds and smoke-tests the Docker image.
-- Release status synced: ten country packs (`cl,br,ar,pe,co,bo,ec,py,uy,ve`)
-  published at `0.1.0`; 18 country packs and `limpia 0.1.3` remain.
+- All 28 country packs (`0.1.0`), `limpia-pii-core 0.1.0`, and `limpia 0.1.3`
+  are published on crates.io; README/RELEASING status synced accordingly.
 
 ## [0.1.2] - 2026-12-14 (unreleased; superseded by 0.1.3)
 

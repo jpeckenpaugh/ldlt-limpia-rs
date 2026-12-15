@@ -33,10 +33,11 @@ Dependencies are the published zero-dependency crates
 [numrust](https://github.com/jpeckenpaugh/ldlt-numrust) (`0.1.0`) for
 NumPy-compatible RNG and [ldlt-pacn](https://github.com/jpeckenpaugh/ldlt-pacn)
 (`pacn 0.1.0`) for gzip. The `limpia-pii-*` workspace crates are consumed via
-`path`+`version` (ten country packs — `cl,br,ar,pe,co,bo,ec,py,uy,ve` — are
-published at `0.1.0`; the remaining 18 country packs are in-repo `0.1.0`
-awaiting release, followed by `limpia 0.1.3`). No third-party crates outside this set
-and no `unsafe` code are used. See [`RELEASING.md`](RELEASING.md) for the crates.io publishing order and [`USAGE.md`](USAGE.md) for CLI usage.
+`path`+`version` and all 28 country packs are published at `0.1.0`;
+`limpia-pii-core` is published at `0.1.0` and `limpia` at `0.1.3`. No
+third-party crates outside this set and no `unsafe` code are used. See
+[`RELEASING.md`](RELEASING.md) for packaging details and
+[`USAGE.md`](USAGE.md) for CLI usage.
 
 ## Data flow
 

@@ -124,12 +124,10 @@ scripts/               eval-corpus generator, parity checks, resumable publisher
 
 ## Status
 
-Published on crates.io: `limpia 0.1.1`, `limpia-pii-core 0.1.0`, and ten
-country packs `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve} 0.1.0`. The remaining
-18 country packs (`mx, gt, hn, sv, ni, cr, pa, cu, do, es, pt, gq, ao, mz, gw,
-cv, st, tl`) and `limpia 0.1.3` are in-repo and awaiting the rate-limited
-publish run; the published CLI installs with `cargo install limpia`. See
-[`docs/RELEASING.md`](docs/RELEASING.md) for release state/order and
+All workspace crates are published on crates.io: **`limpia 0.1.3`**,
+`limpia-pii-core 0.1.0`, and all **28 country packs** at `0.1.0`. Install the
+CLI with `cargo install limpia`. See
+[`docs/RELEASING.md`](docs/RELEASING.md) for packaging details and
 [`docs/PII.md`](docs/PII.md#limitations) for PII scope/ambiguity caveats.
 
 ## Upstream and license

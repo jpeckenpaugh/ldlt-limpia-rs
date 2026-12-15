@@ -17,33 +17,26 @@ pacn = "0.1.0"
 - `pacn` — <https://github.com/jpeckenpaugh/ldlt-pacn> /
   <https://crates.io/crates/pacn> (published 0.1.0)
 
-Published on crates.io: `limpia 0.1.1` (depends on `numrust 0.1.0`) plus
-`limpia-pii-core 0.1.0` and ten country packs at `0.1.0`:
-`limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve}`. The old `ldlt-numrust 0.1.0`
-and `limpia 0.1.0` releases are yanked in favor of the renamed/re-published
-versions.
+All workspace crates are published on crates.io at `0.1.0`/`0.1.3`:
 
-Unpublished / in-repo at version `0.1.0` (18 country packs):
+- `limpia 0.1.3` (current CLI/library release; `limpia 0.1.1` also remains
+  available; obsolete `limpia 0.1.0` is yanked)
+- `limpia-pii-core 0.1.0`
+- all 28 country packs `limpia-pii-{cl,br,ar,pe,co,bo,ec,py,uy,ve,mx,gt,hn,sv,ni,cr,pa,cu,do,es,pt,gq,ao,mz,gw,cv,st,tl} 0.1.0`
+- noted dependencies: `numrust 0.1.0`, `pacn 0.1.0` (obsolete crate
+  `ldlt-numrust 0.1.0` is yanked)
 
-- `limpia-pii-{mx,gt,hn,sv,ni,cr,pa,cu,do}` (Mexico, Guatemala, Honduras,
-  El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Dominican Republic).
-- `limpia-pii-{es,pt,gq}` (Spain, Portugal, Equatorial Guinea).
-- `limpia-pii-{ao,mz,gw,cv,st,tl}` (Angola, Mozambique, Guinea-Bissau,
-  Cabo Verde, Sao Tome and Principe, Timor-Leste).
-
-The CLI and library `limpia 0.1.3` is unreleased (supersedes the in-repo 0.1.2
-version, which was never published; it wires in all 28 country packs via
-path+version dependencies).
-
-Publish order when releasing 0.1.3: `limpia-pii-core 0.1.0` is already
-published -> publish the 18 remaining country crates at `0.1.0` (they only
-depend on `limpia-pii-core`) -> publish `limpia 0.1.3`. Do not publish
-`limpia 0.1.3` before all 18 remaining packs are on crates.io.
+The release sequence is complete: `limpia-pii-core` → all country packs →
+`limpia 0.1.3`. Future releases follow the same dependency order and can reuse
+`scripts/publish_release.py` (update its target list/versions first; it skips
+anything already present on crates.io).
 
 ## Resumable publish helper
 
-`scripts/publish_release.py` publishes the remaining unpublished country
-crates (`0.1.0`) and then `limpia 0.1.3`. It queries the crates.io API to skip any
+`scripts/publish_release.py` publishes the country crates (`0.1.0`) and then
+`limpia 0.1.3` in dependency order. It is a resumable release helper for future
+releases as well; against the current published state it simply reports every
+target as already published. It queries the crates.io API to skip any
 crate/version already published, runs one `cargo publish -p <crate>` at a time,
 and handles HTTP 429 rate limits. By default it stops on the first rate limit
 and prints the exact UTC retry time and remaining plan; pass `--wait` to sleep
@@ -129,17 +122,13 @@ with `/app/config/default.toml` and `/app/examples` bundled.
 - [x] Use published `numrust 0.1.0` / `pacn 0.1.0` in manifests; publish `limpia 0.1.1`; yank old `ldlt-numrust 0.1.0` and `limpia 0.1.0`.
 - [x] Add `version` requirements to internal path dependencies.
 - [x] Dry-run package `limpia-pii-core` successfully.
-- [x] Published baseline on crates.io: `limpia-pii-core 0.1.0`,
-      `limpia-pii-{cl,br,ar,pe,co} 0.1.0`, and `limpia 0.1.1` (with
-      `numrust 0.1.0` and `pacn 0.1.0`).
+- [x] Publish all workspace crates: `limpia-pii-core 0.1.0`, all 28 country
+      packs `0.1.0`, and `limpia 0.1.3` (with `numrust 0.1.0` and `pacn 0.1.0`).
 - [x] Run `cargo fmt --all --check`, `cargo test --workspace`,
       `cargo doc --workspace --no-deps` (CI green on `main`, with parity job).
 - [x] Confirm README benchmark/eval snapshots match `docs/BENCHMARKS.md` and
       `docs/EVALS.md` after the docs sync.
-- [ ] Publish the 18 remaining `limpia-pii-* 0.1.0` country crates before
-      publishing `limpia 0.1.3` (use `scripts/publish_release.py`; bo/ec/py/uy/ve
-      are already published).
-- [ ] Tag the GitHub release after publishing `limpia 0.1.3`; preserve upstream
-      attribution to Gonzalo Fuentes / upstream `limpia` and MIT `LICENSE`.
+- [ ] Tag the GitHub release `v0.1.3`; preserve upstream attribution to
+      Gonzalo Fuentes / upstream `limpia` and MIT `LICENSE`.
 - [x] Verify the CI badge URL in README matches the repository and Actions
       pass.

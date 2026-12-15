@@ -640,3 +640,7 @@ Validation (default `--pii` Chile parity, release binary vs upstream Python
 - Docker image build could not be executed on the development machine because
   the Docker daemon was not running; a third CI job (`container`) builds the
   image and smoke-tests the CLI inside it.
+
+- Publication status (2026-12-15): all crates are now published on crates.io —
+  `limpia 0.1.3`, `limpia-pii-core 0.1.0`, and all 28 country packs `0.1.0`
+  (plus `numrust 0.1.0` and `pacn 0.1.0`).
