@@ -638,5 +638,5 @@ Validation (default `--pii` Chile parity, release binary vs upstream Python
 - Local parity run of `scripts/parity_check.py --with-corpus` passed all 18
   comparisons (`ALL PARITY CHECKS PASSED`).
 - Docker image build could not be executed on the development machine because
-  the Docker daemon was not running; Dockerfile syntax/manifest paths are
-  committed for CI/local builds.
+  the Docker daemon was not running; a third CI job (`container`) builds the
+  image and smoke-tests the CLI inside it.

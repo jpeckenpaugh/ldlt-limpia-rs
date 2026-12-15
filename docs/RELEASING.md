@@ -107,7 +107,7 @@ crates.io/docs.rs after publishing).
 
 Repository: <https://github.com/jpeckenpaugh/ldlt-limpia-rs>.
 
-`.github/workflows/ci.yml` has two jobs:
+`.github/workflows/ci.yml` has three jobs:
 
 - `test`: format check, `cargo test --workspace`, `cargo test --all-targets`,
   locked release build, and rustdoc.

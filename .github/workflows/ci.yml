@@ -79,3 +79,15 @@ jobs:
             --python-limpia "$GITHUB_WORKSPACE/upstream/.venv/bin/limpia" \
             --rust-limpia "$PWD/target/release/limpia" \
             --with-corpus
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build container image
+        run: docker build -t ldlt-limpia-rs:ci .
+
+      - name: Smoke test container CLI
+        run: docker run --rm ldlt-limpia-rs:ci --version

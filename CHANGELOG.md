@@ -50,7 +50,8 @@ versions use `0.x` while pre-publication.
 - Added `config/default.toml` runtime defaults (loaded by CLI; override with
   `LIMPIA_CONFIG`), `Dockerfile`/`.dockerignore`, `scripts/parity_check.py`,
   and a pinned-upstream Python parity CI job; test job now runs
-  `cargo test --all-targets` and locked release build.
+  `cargo test --all-targets` and locked release build, and a container job
+  builds and smoke-tests the Docker image.
 - Release status synced: ten country packs (`cl,br,ar,pe,co,bo,ec,py,uy,ve`)
   published at `0.1.0`; 18 country packs and `limpia 0.1.3` remain.
 
